@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>kejon.ai — Kejon Intelligent Systems | Spatial Research & City Science</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"IBM Plex Mono"', 'monospace'],
+          },
+          colors: {
+            twilightObsidian: '#0B0F18',
+            slateSilk: '#161E2E',
+            pearlIvory: '#F8F4EC',
+            champagneGold: '#E8CFA2',
+            celadonSage: '#C3E4DC',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root {
+      --bg-ground: #0B0F18;
+      --bg-surface: rgba(17, 23, 36, 0.78);
+      --ink-ivory: #F8F4EC;
+      --ink-champagne: #E8CFA2;
+      --ink-celadon: #C3E4DC;
+      --hairline: rgba(248, 244, 236, 0.18);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100%;
+      background: radial-gradient(circle at 68% 30%, #1F2B42 0%, #101624 56%, #090D15 100%);
+      color: var(--ink-ivory);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    #silk-stage {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 1;
+      pointer-events: auto;
+    }
+
+    .stage-vignette {
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 24% 38%, rgba(9, 13, 21, 0.52) 0%, rgba(9, 13, 21, 0.08) 58%, rgba(9, 13, 21, 0.34) 100%),
+        linear-gradient(180deg, rgba(9, 13, 21, 0.32) 0%, rgba(9, 13, 21, 0.05) 50%, rgba(9, 13, 21, 0.42) 100%);
+    }
+
+    .stage-grain {
+      position: fixed;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      opacity: 0.025;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    #pointer-caustic-ring {
+      position: fixed;
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 1px solid rgba(232, 207, 162, 0.65);
+      box-shadow: 0 0 24px rgba(195, 228, 220, 0.28);
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      z-index: 25;
+      transition: width 0.2s ease, height 0.2s ease, border-color 0.2s ease;
+    }
+
+    .editorial-layout {
+      position: relative;
+      z-index: 10;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+
+    .interactive-el {
+      pointer-events: auto;
+    }
+
+    .act-fade {
+      transition: opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1), transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .act-fade-out {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+
+    /* Slide-over Spatial Lab Drawer */
+    #lab-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 100%;
+      max-width: 680px;
+      height: 100vh;
+      z-index: 50;
+      background: rgba(14, 20, 32, 0.93);
+      backdrop-filter: blur(26px);
+      -webkit-backdrop-filter: blur(26px);
+      border-left: 1px solid rgba(232, 207, 162, 0.28);
+      transform: translateX(100%);
+      transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+      overflow-y: auto;
+    }
+    #lab-drawer.open {
+      transform: translateX(0);
+    }
+
+    /* Custom Range Sliders */
+    input[type="range"].inspector-range {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 2px;
+      background: rgba(248, 244, 236, 0.22);
+      outline: none;
+      border-radius: 999px;
+    }
+    input[type="range"].inspector-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 12px;
+      height: 12px;
+      border-radius: 999px;
+      background: #E8CFA2;
+      border: 1px solid #F8F4EC;
+      cursor: pointer;
+    }
+    input[type="range"].inspector-range::-moz-range-thumb {
+      width: 12px;
+      height: 12px;
+      border-radius: 999px;
+      background: #E8CFA2;
+      border: 1px solid #F8F4EC;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <!-- WebGL Luminous Three-Tone Silk-Caustic & Liquid-Ribbon Stage -->
+  <div id="silk-stage" aria-hidden="true"></div>
+  <div class="stage-vignette"></div>
+  <div class="stage-grain"></div>
+  <div id="pointer-caustic-ring" aria-hidden="true"></div>
+
+  <!-- Main Editorial Overlay -->
+  <div class="editorial-layout px-6 py-5 sm:px-10 sm:py-7 lg:px-14 lg:py-8">
+    <!-- Top Bar & Action Controls -->
+    <div class="space-y-4">
+      <header class="interactive-el flex flex-wrap items-center justify-between gap-4 border-b border-[rgba(248,244,236,0.18)] pb-3.5">
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-[11px] tracking-[0.2em] uppercase">
+          <button type="button" onclick="switchAct(0)" class="text-[#F8F4EC] font-medium hover:text-[#E8CFA2] transition">
+            KEJON.AI
+          </button>
+          <span class="text-[#F8F4EC]/55">HONGJING FANG</span>
+        </div>
+
+        <nav aria-label="Portfolio Pillars" class="flex items-center gap-6 sm:gap-8 font-mono text-[11px] tracking-[0.16em]">
+          <button type="button" id="nav-act-0" onclick="switchAct(0)" class="text-[#F8F4EC] border-b border-[#E8CFA2] pb-1 transition">
+            01 Carrier
+          </button>
+          <button type="button" id="nav-act-1" onclick="switchAct(1)" class="text-[#F8F4EC]/65 hover:text-[#F8F4EC] pb-1 transition">
+            02 Evoka Work
+          </button>
+          <button type="button" id="nav-act-2" onclick="switchAct(2)" class="text-[#F8F4EC]/65 hover:text-[#F8F4EC] pb-1 transition">
+            03 Monograph
+          </button>
+        </nav>
+      </header>
+
+      <div class="interactive-el flex flex-wrap items-center gap-3">
+        <button
+          type="button"
+          id="btn-silk-mode"
+          onclick="cycleSilkMode()"
+          class="border border-[rgba(248,244,236,0.26)] bg-[#111724]/80 hover:border-[#E8CFA2] px-3.5 py-2 font-mono text-[10px] tracking-[0.2em] uppercase text-[#F8F4EC] transition"
+        >
+          VIEW: <span id="silk-mode-label" class="text-[#E8CFA2]">SILK RIBBON</span>
+        </button>
+
+        <button
+          type="button"
+          id="btn-spatial-lab"
+          onclick="openLabDrawer()"
+          class="border border-[#F8F4EC] bg-[#F8F4EC] hover:bg-[#E8CFA2] hover:border-[#E8CFA2] px-4 py-2 font-mono text-[10px] tracking-[0.2em] uppercase font-medium text-[#0B0F18] transition"
+        >
+          SPATIAL LAB
+        </button>
+      </div>
+    </div>
+
+    <!-- Center-Left Editorial Hero + Right-Docked Light-Field Parameter Inspector -->
+    <main class="my-auto py-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+      <!-- Left 8 Columns: Act Editorial Copy & Three-Pillar Summary Strip -->
+      <div id="act-hero" class="act-fade lg:col-span-8 max-w-3xl space-y-5">
+        <div class="flex flex-wrap items-center gap-3 font-mono text-[11px] tracking-[0.22em] uppercase text-[#E8CFA2]">
+          <span id="act-index">01 / 03</span>
+          <span class="h-px w-8 bg-[#E8CFA2]/60"></span>
+          <span id="act-kicker">LINGUISTIC–SPATIAL MODELING · RESIDENT-FORM CARRIER</span>
+        </div>
+
+        <h1 id="act-headline" class="font-serif text-5xl sm:text-6xl lg:text-7xl font-normal leading-[1.03] tracking-tight text-[#F8F4EC] drop-shadow-[0_2px_18px_rgba(0,0,0,0.35)]">
+          Virtual Resident-Form<br />
+          <span class="italic text-[#E8CFA2]">Carrier</span>
+        </h1>
+
+        <p id="act-summary" class="max-w-2xl text-sm sm:text-base font-light leading-relaxed text-[#F8F4EC]/85">
+          Computational modeling of Prof. Xiaohui Zou’s (邹晓辉) Resident-Form Carrier manuscripts—translating urban intent, spatial affordances, and discourse structures into interactive topologies for City Science.
+        </p>
+
+        <!-- Three-Column Index Strip -->
+        <div class="interactive-el grid grid-cols-1 sm:grid-cols-3 gap-5 border-t border-b border-[rgba(248,244,236,0.18)] py-4 mt-4">
+          <button type="button" onclick="openLabDrawer('carrier')" class="text-left group">
+            <div class="font-mono text-[10px] tracking-[0.2em] uppercase text-[#E8CFA2]">
+              01 · RESIDENT-FORM CARRIER
+            </div>
+            <div class="mt-1 text-xs text-[#F8F4EC]/80 group-hover:text-[#F8F4EC] transition">
+              Linguistic &amp; Spatial Topology Lab
+            </div>
+          </button>
+
+          <button type="button" onclick="openLabDrawer('evoka')" class="text-left group">
+            <div class="font-mono text-[10px] tracking-[0.2em] uppercase text-[#C3E4DC]">
+              02 · EVOKA WORK AGENTS
+            </div>
+            <div class="mt-1 text-xs text-[#F8F4EC]/80 group-hover:text-[#F8F4EC] transition">
+              Spec., ASME/CE &amp; Tender Pre-Audit
+            </div>
+          </button>
+
+          <button type="button" onclick="openLabDrawer('monograph')" class="text-left group">
+            <div class="font-mono text-[10px] tracking-[0.2em] uppercase text-[#F8F4EC]">
+              03 · CULTURAL MONOGRAPH
+            </div>
+            <div class="mt-1 text-xs text-[#F8F4EC]/80 group-hover:text-[#F8F4EC] transition">
+              Essays &amp; Portrait Visual Archive
+            </div>
+          </button>
+        </div>
+
+        <!-- CTA + Interaction Hint -->
+        <div class="interactive-el flex flex-wrap items-center gap-6 pt-1">
+          <button
+            type="button"
+            id="act-cta"
+            onclick="openLabDrawer()"
+            class="inline-flex items-center gap-2.5 border-b border-[#E8CFA2] pb-1.5 font-mono text-[11px] tracking-[0.2em] uppercase text-[#F8F4EC] hover:text-[#E8CFA2] transition"
+          >
+            <span id="act-cta-text">OPEN CARRIER &amp; SPATIAL LAB</span>
+            <span aria-hidden="true">&rarr;</span>
+          </button>
+
+          <span class="font-mono text-[10px] tracking-[0.18em] uppercase text-[#F8F4EC]/55">
+            DRAG TO ORBIT · POINTER CAUSTIC ACTIVE
+          </span>
+        </div>
+      </div>
+
+      <!-- Right 4 Columns: Right-Docked Light-Field Parameter Inspector -->
+      <aside aria-label="Light-Field Parameter Inspector" class="interactive-el lg:col-span-4 w-full max-w-sm lg:ml-auto border border-[rgba(248,244,236,0.2)] bg-[#111724]/82 backdrop-blur-md p-5 space-y-4">
+        <div class="flex items-center justify-between border-b border-[rgba(248,244,236,0.14)] pb-2.5 font-mono text-[10px] tracking-[0.2em] uppercase">
+          <span class="text-[#F8F4EC]/85">LIGHT-FIELD INSPECTOR</span>
+          <button type="button" onclick="resetInspector()" class="text-[#E8CFA2] hover:text-[#F8F4EC] transition">
+            RESET
+          </button>
+        </div>
+
+        <div class="space-y-3.5 font-mono text-[10px] text-[#F8F4EC]/75">
+          <label class="block space-y-1.5">
+            <div class="flex justify-between tracking-[0.16em] uppercase">
+              <span>SILK FLOW</span>
+              <span id="readout-flow" class="text-[#E8CFA2]">1.10</span>
+            </div>
+            <input id="ctrl-flow" type="range" min="0.4" max="2.2" step="0.05" value="1.10" class="inspector-range" oninput="syncInspector()" />
+          </label>
+
+          <label class="block space-y-1.5">
+            <div class="flex justify-between tracking-[0.16em] uppercase">
+              <span>LUMINANCE</span>
+              <span id="readout-lum" class="text-[#F8F4EC]">1.25</span>
+            </div>
+            <input id="ctrl-lum" type="range" min="0.85" max="1.75" step="0.05" value="1.25" class="inspector-range" oninput="syncInspector()" />
+          </label>
+
+          <label class="block space-y-1.5">
+            <div class="flex justify-between tracking-[0.16em] uppercase">
+              <span>CAUSTIC SHEEN</span>
+              <span id="readout-caustic" class="text-[#C3E4DC]">0.88</span>
+            </div>
+            <input id="ctrl-caustic" type="range" min="0.2" max="1.5" step="0.05" value="0.88" class="inspector-range" oninput="syncInspector()" />
+          </label>
+        </div>
+
+        <div class="pt-1 border-t border-[rgba(248,244,236,0.12)] flex items-center justify-between font-mono text-[9px] tracking-[0.18em] uppercase text-[#F8F4EC]/50">
+          <span>PALETTE · 3-TONE LUMINOUS</span>
+          <span class="flex items-center gap-1.5">
+            <span class="inline-block w-2 h-2 rounded-full bg-[#E8CFA2]"></span>
+            <span class="inline-block w-2 h-2 rounded-full bg-[#245E4A]"></span>
+            <span class="inline-block w-2 h-2 rounded-full bg-[#CFC0EC]"></span>
+          </span>
+        </div>
+      </aside>
+    </main>
+
+    <!-- Bottom Status Bar -->
+    <footer class="flex flex-wrap items-center justify-between gap-4 border-t border-[rgba(248,244,236,0.12)] pt-3 font-mono text-[10px] tracking-[0.2em] uppercase text-[#F8F4EC]/55">
+      <span>KEJON INTELLIGENT SYSTEMS · KEJON.AI</span>
+      <span>CITY SCIENCE · LINGUISTIC TOPOLOGY · INDUSTRIAL AGENTS</span>
+    </footer>
+  </div>
+
+  <!-- Drawer Backdrop -->
+  <div id="drawer-scrim" onclick="closeLabDrawer()" class="fixed inset-0 z-40 bg-[#080B12]/55 opacity-0 pointer-events-none transition-opacity duration-300"></div>
+
+  <!-- Slide-Over Spatial Lab Drawer -->
+  <aside id="lab-drawer" aria-hidden="true">
+    <div class="p-6 sm:p-9 space-y-7">
+      <div class="flex items-start justify-between gap-4 border-b border-[rgba(248,244,236,0.18)] pb-4">
+        <div>
+          <div class="font-mono text-[10px] tracking-[0.22em] uppercase text-[#E8CFA2]">
+            KEJON SPATIAL LAB · CITY SCIENCE
+          </div>
+          <h2 id="drawer-heading" class="mt-1 font-serif text-3xl text-[#F8F4EC]">
+            Virtual Resident-Form Carrier
+          </h2>
+        </div>
+        <button
+          type="button"
+          onclick="closeLabDrawer()"
+          class="border border-[rgba(248,244,236,0.28)] px-3 py-1.5 font-mono text-[10px] tracking-[0.18em] uppercase text-[#F8F4EC] hover:border-[#E8CFA2] hover:text-[#E8CFA2] transition"
+        >
+          CLOSE
+        </button>
+      </div>
+
+      <!-- Pillar Switcher Tabs -->
+      <div class="flex flex-wrap gap-2">
+        <button type="button" id="drawer-tab-carrier" onclick="selectDrawerTab('carrier')" class="border border-[#E8CFA2] bg-[#E8CFA2] text-[#0B0F18] px-3.5 py-1.5 font-mono text-[10px] tracking-[0.18em] uppercase font-medium transition">
+          01 · Resident-Form Carrier
+        </button>
+        <button type="button" id="drawer-tab-evoka" onclick="selectDrawerTab('evoka')" class="border border-[rgba(248,244,236,0.22)] text-[#F8F4EC]/80 hover:border-[#E8CFA2] px-3.5 py-1.5 font-mono text-[10px] tracking-[0.18em] uppercase transition">
+          02 · Evoka Work Agents
+        </button>
+        <button type="button" id="drawer-tab-monograph" onclick="selectDrawerTab('monograph')" class="border border-[rgba(248,244,236,0.22)] text-[#F8F4EC]/80 hover:border-[#E8CFA2] px-3.5 py-1.5 font-mono text-[10px] tracking-[0.18em] uppercase transition">
+          03 · Monograph &amp; Portrait
+        </button>
+      </div>
+
+      <div id="drawer-body" class="space-y-6"></div>
+    </div>
+  </aside>
+
+  <script>
+    // =========================================================================
+    // 1. THREE-PILLAR CONTENT & THREE-TONE LUMINOUS PALETTE
+    // =========================================================================
+    const ACTS = [
+      {
+        index: '01 / 03',
+        tab: 'carrier',
+        kicker: 'LINGUISTIC–SPATIAL MODELING · RESIDENT-FORM CARRIER',
+        headlineHTML: 'Virtual Resident-Form<br /><span class="italic text-[#E8CFA2]">Carrier</span>',
+        summary: 'Computational modeling of Prof. Xiaohui Zou’s (邹晓辉) Resident-Form Carrier manuscripts—translating urban intent, spatial affordances, and discourse structures into interactive topologies for City Science.',
+        cta: 'OPEN CARRIER & SPATIAL LAB',
+        colors: {
+          cDeep: new THREE.Color('#0E1522'),
+          cChampagne: new THREE.Color('#E8CFA2'),
+          cIvory: new THREE.Color('#245E4A'),
+          cCeladon: new THREE.Color('#CFC0EC'),
+        },
+      },
+      {
+        index: '02 / 03',
+        tab: 'evoka',
+        kicker: 'INDUSTRIAL AI AGENT WORKFLOWS · EVOKA WORK',
+        headlineHTML: 'Evoka Work<br /><span class="italic text-[#CFC0EC]">Agent Workflows</span>',
+        summary: 'Standardized AI agent workflows for heavy-industry export: technical specification translation, ASME & EU CE compliance mapping, and overseas tender pre-auditing.',
+        cta: 'INSPECT EVOKA AGENT WORKFLOWS',
+        colors: {
+          cDeep: new THREE.Color('#0D1620'),
+          cChampagne: new THREE.Color('#DFC699'),
+          cIvory: new THREE.Color('#1E5643'),
+          cCeladon: new THREE.Color('#C7B7E8'),
+        },
+      },
+      {
+        index: '03 / 03',
+        tab: 'monograph',
+        kicker: 'CULTURAL & EDITORIAL MONOGRAPH · ESSAYS & VISUAL ARCHIVE',
+        headlineHTML: 'Cultural &amp; Editorial<br /><span class="italic text-[#E8CFA2]">Monograph</span>',
+        summary: 'Cross-cultural essays and visual studies exploring how public narrative, aesthetic restraint, and everyday thresholds shape civic perception and human agency.',
+        cta: 'READ ESSAYS & PORTRAIT ARCHIVE',
+        colors: {
+          cDeep: new THREE.Color('#121422'),
+          cChampagne: new THREE.Color('#ECD4A8'),
+          cIvory: new THREE.Color('#296852'),
+          cCeladon: new THREE.Color('#D5C7F0'),
+        },
+      },
+    ];
+
+    const SILK_MODES = ['SILK RIBBON', 'LIQUID CAUSTIC', 'LUMINOUS DRIFT'];
+    let activeActIndex = 0;
+    let activeSilkModeIndex = 0;
+
+    // =========================================================================
+    // 2. THREE.JS THREE-TONE LUMINOUS SILK-CAUSTIC & LIQUID-RIBBON SHADER
+    // =========================================================================
+    let scene, camera, renderer, ribbonMesh, ribbonMaterial;
+    let pointerGoal = new THREE.Vector2(0.18, 0.08);
+    let pointerCurr = new THREE.Vector2(0.18, 0.08);
+    let dragOffset = new THREE.Vector2(0.0, 0.0);
+    let isPointerDown = false;
+    let prevPointer = { x: 0, y: 0 };
+
+    const activeColors = {
+      cDeep: ACTS[0].colors.cDeep.clone(),
+      cChampagne: ACTS[0].colors.cChampagne.clone(),
+      cIvory: ACTS[0].colors.cIvory.clone(),
+      cCeladon: ACTS[0].colors.cCeladon.clone(),
+    };
+
+    const vertexShader = `
+      uniform float uTime;
+      uniform float uFlow;
+      uniform vec2 uPointer;
+      uniform vec2 uDrag;
+      varying vec2 vUv;
+      varying float vElevation;
+      varying float vCrest;
+      varying vec3 vNormalView;
+      varying vec3 vViewPos;
+
+      float ribbonField(vec2 p, float t) {
+        float primary = sin(p.x * 2.05 + t * 0.72 + cos(p.y * 1.65 - t * 0.48));
+        float secondary = cos(p.y * 2.65 - t * 0.58 + sin(p.x * 2.15 + t * 0.44));
+        float ribbonFold = sin((p.x * 1.25 - p.y * 1.55) + t * 0.36) * 0.55;
+        vec2 delta = p - uPointer * 2.35;
+        float dist = length(delta);
+        float causticWave = exp(-dist * 1.55) * sin(dist * 6.5 - t * 2.4) * 0.20;
+        return (primary * 0.44 + secondary * 0.34 + ribbonFold * 0.22) * 0.46 + causticWave;
+      }
+
+      void main() {
+        vUv = uv;
+        vec3 pos = position;
+        pos.xy += uDrag * 0.65;
+
+        float h = 0.025;
+        float z0 = ribbonField(pos.xy, uTime * uFlow);
+        float zx = ribbonField(pos.xy + vec2(h, 0.0), uTime * uFlow);
+        float zy = ribbonField(pos.xy + vec2(0.0, h), uTime * uFlow);
+
+        pos.z += z0;
+        vElevation = z0;
+        vCrest = clamp(length(vec2(zx - z0, zy - z0)) / h * 0.52, 0.0, 1.0);
+
+        vec3 nLocal = normalize(vec3(-(zx - z0) / h, -(zy - z0) / h, 1.0));
+        vNormalView = normalize(normalMatrix * nLocal);
+
+        vec4 mvPos = modelViewMatrix * vec4(pos, 1.0);
+        vViewPos = -mvPos.xyz;
+        gl_Position = projectionMatrix * mvPos;
+      }
+    `;
+
+    const fragmentShader = `
+      uniform float uTime;
+      uniform float uLuminance;
+      uniform float uCaustic;
+      uniform int uSilkMode;
+      uniform vec3 uDeep;
+      uniform vec3 uChampagne;
+      uniform vec3 uIvory;
+      uniform vec3 uCeladon;
+
+      varying vec2 vUv;
+      varying float vElevation;
+      varying float vCrest;
+      varying vec3 vNormalView;
+      varying vec3 vViewPos;
+
+      void main() {
+        vec3 N = normalize(vNormalView);
+        vec3 V = normalize(vViewPos);
+
+        // Luminous key light & soft rim
+        vec3 keyLight = normalize(vec3(0.58, 0.65, 0.84));
+        vec3 halfVec = normalize(keyLight + V);
+
+        float diff = max(dot(N, keyLight), 0.0);
+        float shininess = uSilkMode == 1 ? 38.0 : (uSilkMode == 2 ? 18.0 : 26.0);
+        float spec = pow(max(dot(N, halfVec), 0.0), shininess);
+        float edgeSheen = pow(1.0 - max(dot(N, V), 0.0), 2.1);
+
+        // Three-tone luminous ribbon blending: Champagne Gold, Deep Emerald, Pale Lavender
+        float ribbonMix = smoothstep(-0.34, 0.44, vElevation);
+        float foldHighlight = smoothstep(0.16, 0.76, vCrest + ribbonMix * 0.42);
+
+        // Flowing caustic filaments
+        float fA = sin(vUv.x * 16.0 + vElevation * 7.2 + uTime * 0.85);
+        float fB = cos(vUv.y * 14.0 - vElevation * 5.8 - uTime * 0.68);
+        float causticFilament = pow(max(0.0, 1.0 - abs(fA * 0.55 + fB * 0.45)), 8.5) * uCaustic;
+
+        vec3 baseTone = mix(uDeep, uIvory, clamp(ribbonMix * 0.52 + edgeSheen * 0.22, 0.0, 0.75));
+        vec3 warmSilk = mix(uChampagne, uCeladon, clamp(diff * 0.45 + foldHighlight * 0.55, 0.0, 1.0));
+
+        vec3 color = mix(baseTone, warmSilk, foldHighlight * 0.72);
+        color += mix(uChampagne, uCeladon, 0.5) * spec * 0.42;
+        color += uCeladon * causticFilament * 0.38;
+        color += uChampagne * edgeSheen * 0.24;
+
+        // Bright, luminous output without sleepy dark muddiness
+        color *= uLuminance;
+        color = clamp(color, vec3(0.06), vec3(0.98));
+
+        gl_FragColor = vec4(color, 1.0);
+      }
+    `;
+
+    function initThreeStage() {
+      const stage = document.getElementById('silk-stage');
+      if (!stage || typeof THREE === 'undefined') return;
+
+      scene = new THREE.Scene();
+      camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 100);
+      camera.position.set(0, 0, 3.6);
+
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      stage.appendChild(renderer.domElement);
+
+      const geometry = new THREE.PlaneGeometry(7.8, 5.4, 160, 120);
+      ribbonMaterial = new THREE.ShaderMaterial({
+        vertexShader,
+        fragmentShader,
+        uniforms: {
+          uTime: { value: 0 },
+          uFlow: { value: 1.10 },
+          uLuminance: { value: 1.25 },
+          uCaustic: { value: 0.88 },
+          uSilkMode: { value: 0 },
+          uPointer: { value: new THREE.Vector2(0.18, 0.08) },
+          uDrag: { value: new THREE.Vector2(0.0, 0.0) },
+          uDeep: { value: activeColors.cDeep },
+          uChampagne: { value: activeColors.cChampagne },
+          uIvory: { value: activeColors.cIvory },
+          uCeladon: { value: activeColors.cCeladon },
+        },
+      });
+
+      ribbonMesh = new THREE.Mesh(geometry, ribbonMaterial);
+      scene.add(ribbonMesh);
+
+      const ring = document.getElementById('pointer-caustic-ring');
+
+      window.addEventListener('pointermove', (e) => {
+        const nx = (e.clientX / window.innerWidth) * 2 - 1;
+        const ny = -((e.clientY / window.innerHeight) * 2 - 1);
+        pointerGoal.set(nx, ny);
+
+        if (ring) {
+          ring.style.left = `${e.clientX}px`;
+          ring.style.top = `${e.clientY}px`;
+        }
+
+        if (isPointerDown) {
+          const dx = (e.clientX - prevPointer.x) / window.innerWidth;
+          const dy = (e.clientY - prevPointer.y) / window.innerHeight;
+          dragOffset.x = Math.max(-0.85, Math.min(0.85, dragOffset.x + dx * 1.4));
+          dragOffset.y = Math.max(-0.85, Math.min(0.85, dragOffset.y - dy * 1.4));
+          prevPointer.x = e.clientX;
+          prevPointer.y = e.clientY;
+        }
+      }, { passive: true });
+
+      stage.addEventListener('pointerdown', (e) => {
+        isPointerDown = true;
+        prevPointer.x = e.clientX;
+        prevPointer.y = e.clientY;
+        if (ring) {
+          ring.style.width = '48px';
+          ring.style.height = '48px';
+          ring.style.borderColor = 'rgba(195, 228, 220, 0.85)';
+        }
+      });
+
+      window.addEventListener('pointerup', () => {
+        isPointerDown = false;
+        if (ring) {
+          ring.style.width = '34px';
+          ring.style.height = '34px';
+          ring.style.borderColor = 'rgba(232, 207, 162, 0.65)';
+        }
+      });
+
+      window.addEventListener('resize', () => {
+        if (!camera || !renderer) return;
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+      });
+
+      renderLoop();
+    }
+
+    const clock = new THREE.Clock();
+    function renderLoop() {
+      requestAnimationFrame(renderLoop);
+      if (!renderer || !scene || !camera || !ribbonMaterial) return;
+
+      const elapsed = clock.getElapsedTime();
+      pointerCurr.lerp(pointerGoal, 0.06);
+
+      const targetCols = ACTS[activeActIndex].colors;
+      activeColors.cDeep.lerp(targetCols.cDeep, 0.05);
+      activeColors.cChampagne.lerp(targetCols.cChampagne, 0.05);
+      activeColors.cIvory.lerp(targetCols.cIvory, 0.05);
+      activeColors.cCeladon.lerp(targetCols.cCeladon, 0.05);
+
+      ribbonMaterial.uniforms.uTime.value = elapsed;
+      ribbonMaterial.uniforms.uPointer.value.copy(pointerCurr);
+      ribbonMaterial.uniforms.uDrag.value.x += (dragOffset.x - ribbonMaterial.uniforms.uDrag.value.x) * 0.08;
+      ribbonMaterial.uniforms.uDrag.value.y += (dragOffset.y - ribbonMaterial.uniforms.uDrag.value.y) * 0.08;
+      ribbonMaterial.uniforms.uSilkMode.value = activeSilkModeIndex;
+
+      renderer.render(scene, camera);
+    }
+
+    // =========================================================================
+    // 3. ACT SWITCHING, INSPECTOR & SPATIAL LAB DRAWER
+    // =========================================================================
+    function switchAct(idx) {
+      activeActIndex = idx;
+      const act = ACTS[idx];
+      const hero = document.getElementById('act-hero');
+
+      for (let i = 0; i < 3; i++) {
+        const nav = document.getElementById(`nav-act-${i}`);
+        if (!nav) continue;
+        nav.className = i === idx
+          ? 'text-[#F8F4EC] border-b border-[#E8CFA2] pb-1 transition'
+          : 'text-[#F8F4EC]/65 hover:text-[#F8F4EC] pb-1 transition';
+      }
+
+      if (hero) {
+        hero.classList.add('act-fade-out');
+        setTimeout(() => {
+          document.getElementById('act-index').textContent = act.index;
+          document.getElementById('act-kicker').textContent = act.kicker;
+          document.getElementById('act-headline').innerHTML = act.headlineHTML;
+          document.getElementById('act-summary').textContent = act.summary;
+          document.getElementById('act-cta-text').textContent = act.cta;
+          hero.classList.remove('act-fade-out');
+        }, 180);
+      }
+    }
+
+    function cycleSilkMode() {
+      activeSilkModeIndex = (activeSilkModeIndex + 1) % SILK_MODES.length;
+      document.getElementById('silk-mode-label').textContent = SILK_MODES[activeSilkModeIndex];
+
+      const flowCtrl = document.getElementById('ctrl-flow');
+      const causticCtrl = document.getElementById('ctrl-caustic');
+      if (activeSilkModeIndex === 0) {
+        flowCtrl.value = '1.10';
+        causticCtrl.value = '0.88';
+      } else if (activeSilkModeIndex === 1) {
+        flowCtrl.value = '1.45';
+        causticCtrl.value = '1.25';
+      } else {
+        flowCtrl.value = '0.80';
+        causticCtrl.value = '0.60';
+      }
+      syncInspector();
+    }
+
+    function syncInspector() {
+      const flow = parseFloat(document.getElementById('ctrl-flow').value);
+      const lum = parseFloat(document.getElementById('ctrl-lum').value);
+      const caustic = parseFloat(document.getElementById('ctrl-caustic').value);
+
+      document.getElementById('readout-flow').textContent = flow.toFixed(2);
+      document.getElementById('readout-lum').textContent = lum.toFixed(2);
+      document.getElementById('readout-caustic').textContent = caustic.toFixed(2);
+
+      if (ribbonMaterial) {
+        ribbonMaterial.uniforms.uFlow.value = flow;
+        ribbonMaterial.uniforms.uLuminance.value = lum;
+        ribbonMaterial.uniforms.uCaustic.value = caustic;
+      }
+    }
+
+    function resetInspector() {
+      document.getElementById('ctrl-flow').value = '1.10';
+      document.getElementById('ctrl-lum').value = '1.25';
+      document.getElementById('ctrl-caustic').value = '0.88';
+      dragOffset.set(0, 0);
+      syncInspector();
+    }
+
+    function openLabDrawer(tabKey) {
+      const targetTab = tabKey || ACTS[activeActIndex].tab;
+      selectDrawerTab(targetTab);
+      document.getElementById('lab-drawer').classList.add('open');
+      document.getElementById('lab-drawer').setAttribute('aria-hidden', 'false');
+      const scrim = document.getElementById('drawer-scrim');
+      scrim.classList.remove('opacity-0', 'pointer-events-none');
+      scrim.classList.add('opacity-100');
+    }
+
+    function closeLabDrawer() {
+      document.getElementById('lab-drawer').classList.remove('open');
+      document.getElementById('lab-drawer').setAttribute('aria-hidden', 'true');
+      const scrim = document.getElementById('drawer-scrim');
+      scrim.classList.add('opacity-0', 'pointer-events-none');
+      scrim.classList.remove('opacity-100');
+    }
+
+    function selectDrawerTab(tabKey) {
+      ['carrier', 'evoka', 'monograph'].forEach((k) => {
+        const btn = document.getElementById(`drawer-tab-${k}`);
+        if (!btn) return;
+        btn.className = k === tabKey
+          ? 'border border-[#E8CFA2] bg-[#E8CFA2] text-[#0B0F18] px-3.5 py-1.5 font-mono text-[10px] tracking-[0.18em] uppercase font-medium transition'
+          : 'border border-[rgba(248,244,236,0.22)] text-[#F8F4EC]/80 hover:border-[#E8CFA2] px-3.5 py-1.5 font-mono text-[10px] tracking-[0.18em] uppercase transition';
+      });
+
+      const body = document.getElementById('drawer-body');
+      if (!body) return;
+
+      if (tabKey === 'carrier') {
+        document.getElementById('drawer-heading').textContent = 'Virtual Resident-Form Carrier';
+        body.innerHTML = `
+          <p class="text-sm font-light leading-relaxed text-[#F8F4EC]/85">
+            Based on Prof. Xiaohui Zou’s (邹晓辉) Resident-Form Carrier manuscripts, this interactive module models how language and spatial descriptions map into <strong class="text-[#E8CFA2]">Form (驻形)</strong>, <strong class="text-[#C3E4DC]">Meaning (载意)</strong>, and <strong class="text-[#F8F4EC]">Function (履用)</strong>.
+          </p>
+          <div class="space-y-2.5">
+            <label for="carrier-input" class="block font-mono text-[10px] tracking-[0.2em] uppercase text-[#E8CFA2]">
+              Linguistic &amp; Spatial Scenario Input
+            </label>
+            <textarea id="carrier-input" rows="3" class="w-full border border-[rgba(248,244,236,0.24)] bg-[#0C121D]/85 p-3 text-sm text-[#F8F4EC] focus:border-[#E8CFA2] focus:outline-none">Shared low-carbon thermal micro-hub integrated with walkable public streetscapes.</textarea>
+          <div class="space-y-1.5">
+            <div class="font-mono text-[10px] tracking-[0.2em] uppercase text-[#CFC0EC]">02 · ASME &amp; CE COMPLIANCE MAPPING</div>
+            <p class="text-xs text-[#F8F4EC]/80">Maps pressure-boundary requirements against ASME Boiler &amp; Pressure Vessel codes and EU CE (PED 2014/68/EU) conformity checklists.</p>
+          </div>
+          <div id="carrier-output" class="space-y-3 border-t border-[rgba(248,244,236,0.16)] pt-4"></div>
+        `;
+        runCarrierMapping();
+      } else if (tabKey === 'evoka') {
+        document.getElementById('drawer-heading').textContent = 'Evoka Work Agent Workflows';
+        body.innerHTML = `
+          <p class="text-sm font-light leading-relaxed text-[#F8F4EC]/85">
+            Standardized AI agent workflows for heavy-industry export—converting public equipment catalogs and buyer RFQs into structured technical deliverables prior to deeper manufacturer data exchange.
+          </p>
+          <div class="space-y-3.5">
+            <div class="border border-[rgba(248,244,236,0.18)] bg-[#0C121D]/70 p-4 space-y-1.5">
+              <div class="font-mono text-[10px] tracking-[0.2em] uppercase text-[#E8CFA2]">01 · TECHNICAL SPEC TRANSLATION</div>
+              <p class="text-xs text-[#F8F4EC]/80">Aligns industrial boiler &amp; thermal parameters (rated evaporation t/h, design pressure MPa, efficiency %, emissions) across English and Chinese specification sheets.</p>
+            </div>
+            <div class="border border-[rgba(248,244,236,0.18)] bg-[#0C121D]/70 p-4 space-y-1.5">
+              <div class="font-mono text-[10px] tracking-[0.2em] uppercase text-[#C3E4DC]">02 · ASME &amp; CE COMPLIANCE MAPPING</div>
+              <p class="text-xs text-[#F8F4EC]/80">Maps pressure-boundary requirements against ASME Boiler &amp; Pressure Vessel codes and EU CE (PED 2014/68/EU) conformity checklists.</p>
+            </div>
+            <div class="border border-[rgba(248,244,236,0.18)] bg-[#0C121D]/70 p-4 space-y-1.5">
+              <div class="font-mono text-[10px] tracking-[0.2em] uppercase text-[#F8F4EC]">03 · OVERSEAS TENDER PRE-AUDIT</div>
+              <p class="text-xs text-[#F8F4EC]/80">Screens overseas RFQs and tender packages for technical deviations, certification gaps, and commercial risk clauses.</p>
+            </div>
+          </div>
+        `;
+      } else {
+        document.getElementById('drawer-heading').textContent = 'Cultural & Editorial Monograph';
+        body.innerHTML = `
+          <p class="text-sm font-light leading-relaxed text-[#F8F4EC]/85">
+            Selected essays on cross-cultural communication, public narrative, and visual portraiture—curated for the MIT Media Lab City Science application.
+          </p>
+          <div class="space-y-3 border-t border-[rgba(248,244,236,0.16)] pt-4">
+            <article class="border-b border-[rgba(248,244,236,0.14)] pb-3">
+              <div class="font-mono text-[10px] tracking-[0.18em] uppercase text-[#E8CFA2]">ESSAY 01</div>
+              <h3 class="font-serif text-xl text-[#F8F4EC]">Civic Narrative &amp; Spatial Legibility in Urban Life</h3>
+              <p class="mt-1 text-xs text-[#F8F4EC]/75">Examining how language framing and shared spatial thresholds shape everyday human agency.</p>
+            </article>
+            <article class="pb-2">
+              <div class="font-mono text-[10px] tracking-[0.18em] uppercase text-[#C3E4DC]">ESSAY 02</div>
+              <h3 class="font-serif text-xl text-[#F8F4EC]">Craft, Clarity, and Cross-Border Cultural Translation</h3>
+              <p class="mt-1 text-xs text-[#F8F4EC]/75">Connecting analytical rigor with editorial poise across international contexts.</p>
+            </article>
+          </div>
+          <div class="space-y-3 pt-2">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-[10px] tracking-[0.2em] uppercase text-[#E8CFA2]">PORTRAIT &amp; VISUAL PLATE</span>
+              <label class="border border-[rgba(248,244,236,0.3)] hover:border-[#E8CFA2] px-3 py-1 font-mono text-[10px] tracking-[0.16em] uppercase text-[#F8F4EC] cursor-pointer transition">
+                UPLOAD PORTRAIT
+                <input type="file" accept="image/*" class="hidden" onchange="previewPortraitFile(event)" />
+              </label>
+            </div>
+            <div class="border border-[rgba(248,244,236,0.2)] bg-[#0C121D]/75 overflow-hidden">
+              <img
+                id="portrait-preview-img"
+                src="https://placehold.co/800x500/161E2E/E8CFA2?text=KEJON.AI+%7C+PORTRAIT+ARCHIVE"
+                onerror="this.onerror=null;this.src='https://placehold.co/800x500/161E2E/E8CFA2?text=PORTRAIT+ARCHIVE';"
+                alt="Portrait archive preview"
+                class="w-full h-56 object-cover"
+              />
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function runCarrierMapping() {
+      const input = document.getElementById('carrier-input');
+      const output = document.getElementById('carrier-output');
+      if (!input || !output) return;
+      const text = input.value.trim() || 'Resident-Form Carrier node';
+      const tokens = text.split(/\s+/).filter(Boolean).length;
+
+      output.innerHTML = `
+        <div class="border-l-2 border-[#E8CFA2] pl-3.5 space-y-1">
+          <div class="font-mono text-[10px] tracking-[0.2em] uppercase text-[#E8CFA2]">FORM (驻形)</div>
+          <p class="text-xs text-[#F8F4EC]/85">Structured linguistic-spatial representation encoding "${text}" across ${tokens} semantic tokens.</p>
+        </div>
+        <div class="border-l-2 border-[#CFC0EC] pl-3.5 space-y-1">
+          <div class="font-mono text-[10px] tracking-[0.2em] uppercase text-[#CFC0EC]">MEANING (载意)</div>
+          <p class="text-xs text-[#F8F4EC]/85">Aligns human intent, spatial affordances, and cross-lingual semantics within a shared conceptual model.</p>
+        </div>
+        <div class="border-l-2 border-[#F8F4EC] pl-3.5 space-y-1">
+          <div class="font-mono text-[10px] tracking-[0.2em] uppercase text-[#F8F4EC]">FUNCTION (履用)</div>
+          <p class="text-xs text-[#F8F4EC]/85">Supports City Science scenario exploration, multi-disciplinary prototyping, and system design review.</p>
+        </div>
+      `;
+    }
+
+    function previewPortraitFile(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = document.getElementById('portrait-preview-img');
+        if (img && e.target && typeof e.target.result === 'string') {
+          img.src = e.target.result;
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeLabDrawer();
+    });
+
+    window.addEventListener('load', () => {
+      initThreeStage();
+      syncInspector();
+    });
+  </script>
+</body>
+</html>
