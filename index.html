@@ -275,7 +275,7 @@
               03 · MONOGRAPH &amp; SAINT-CLAIRIX
             </div>
             <div class="mt-1 text-xs text-[#F8F4EC]/80 group-hover:text-[#F8F4EC] transition">
-              S Heuristic, Scope Boundaries &amp; PDF
+              S-Heuristic Sandbox, Saint-Clairix &amp; PDF
             </div>
           </button>
         </div>
@@ -500,6 +500,26 @@
     };
     let activeEvokaKey = 'asme';
     let evokaStrictMode = true;
+
+    // 03: Monograph & Saint-Clairix S-Heuristic Sandbox Presets
+    const MONOGRAPH_SCENARIOS = {
+      clairix: {
+        label: 'Saint-Clairix Literary Narrative',
+        contextTag: 'LONG-ARC POETICS & ATMOSPHERIC FRICTION',
+        insight: 'In Saint-Clairix prose studies, slowing the cadence of generation lets subtle perceptual shifts—light on stone, unspoken memory—accumulate gravity instead of collapsing into generic tropes.',
+      },
+      spatial: {
+        label: 'Civic & Spatial Media Interface',
+        contextTag: 'EMBODIED ORIENTATION & PUBLIC MEMORY',
+        insight: 'When civic interfaces prioritize instant algorithmic rerouting over local landmarks, spatial efficiency rises while shared neighborhood legibility thins out.',
+      },
+      translation: {
+        label: 'Cross-Disciplinary Translation',
+        contextTag: 'CONCEPTUAL RIGOR ACROSS LANGUAGES',
+        insight: 'Translating technical or philosophical frameworks across languages requires preserving contextual friction so nuance survives rather than flattening into catchphrases.',
+      },
+    };
+    let activeMonographKey = 'clairix';
 
     // =========================================================================
     // 2. THREE.JS SILK-CAUSTIC & LIQUID-RIBBON SHADER
@@ -951,35 +971,56 @@
             Connecting spatial interfaces and auditable AI workflows to a shared design thesis: as generative iteration approaches zero cost, human agency depends on preserving embodied tension and contextual depth.
           </p>
 
-          <div class="border border-[rgba(195,228,220,0.32)] bg-[#0C121D]/85 p-4 space-y-2.5">
-            <div class="font-mono text-[10px] tracking-[0.2em] uppercase text-[#C3E4DC]">DESIGN DIAGNOSTIC HEURISTIC · S INDEX</div>
-            <div class="font-mono text-sm sm:text-base text-[#F8F4EC] tracking-wide">
+          <!-- Interactive S-Heuristic & Meaning Retention Sandbox -->
+          <div class="border border-[rgba(195,228,220,0.32)] bg-[#0C121D]/85 p-4 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[rgba(248,244,236,0.14)] pb-2.5">
+              <div class="font-mono text-[10px] tracking-[0.2em] uppercase text-[#C3E4DC]">
+                S-HEURISTIC &amp; MEANING RETENTION SANDBOX
+              </div>
+              <span class="font-mono text-[9px] tracking-[0.16em] uppercase text-[#F8F4EC]/55">
+                DIAGNOSTIC MODEL
+              </span>
+            </div>
+
+            <div class="font-mono text-xs sm:text-sm text-[#F8F4EC] tracking-wide bg-[#080C14]/75 border border-[rgba(248,244,236,0.12)] px-3 py-2">
               S = (&Delta;Emotion &middot; Contextual Depth) / Iteration Count
             </div>
-            <p class="text-xs text-[#F8F4EC]/80 leading-relaxed">
-              <strong>Operational Definition:</strong> Rather than a physical constant, <em>S</em> serves as a qualitative design heuristic comparing lived emotional/situational salience (&Delta;Emotion) and historical-cultural grounding (Contextual Depth) against frictionless algorithmic repetition (Iteration Count).
-            </p>
-            <p class="text-xs text-[#F8F4EC]/70 leading-relaxed">
-              <strong>Methodological Scope &amp; Boundary:</strong> High iteration alone does not guarantee meaning; conversely, low-iteration human craft or decisive spatial intervention preserves high <em>S</em> only when anchored in verifiable real-world context rather than arbitrary noise.
-            </p>
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1 font-mono text-[9px] tracking-[0.12em] text-[#F8F4EC]/75">
-              <div class="border border-[rgba(248,244,236,0.14)] p-2">
-                <div class="text-[#CFC0EC]">REGIME 0</div>
-                <div>High-Iteration Dilution</div>
-              </div>
-              <div class="border border-[rgba(248,244,236,0.14)] p-2">
-                <div class="text-[#C3E4DC]">REGIME I (S &gt; 1)</div>
-                <div>Embodied Grounding</div>
-              </div>
-              <div class="border border-[rgba(248,244,236,0.14)] p-2">
-                <div class="text-[#CFC0EC]">REGIME II</div>
-                <div>Cross-Context Synthesis</div>
-              </div>
-              <div class="border border-[rgba(248,244,236,0.14)] p-2">
-                <div class="text-[#C3E4DC]">REGIME III</div>
-                <div>Agency Equilibrium</div>
-              </div>
+
+            <div class="flex flex-wrap gap-2">
+              <button type="button" id="mono-preset-clairix" onclick="setMonographScenario('clairix')" class="border border-[#C3E4DC] bg-[#C3E4DC]/15 text-[#C3E4DC] px-2.5 py-1 font-mono text-[10px] tracking-[0.12em] uppercase transition">
+                Saint-Clairix Fiction
+              </button>
+              <button type="button" id="mono-preset-spatial" onclick="setMonographScenario('spatial')" class="border border-[rgba(248,244,236,0.22)] text-[#F8F4EC]/75 hover:border-[#C3E4DC] px-2.5 py-1 font-mono text-[10px] tracking-[0.12em] uppercase transition">
+                Civic Spatial Media
+              </button>
+              <button type="button" id="mono-preset-translation" onclick="setMonographScenario('translation')" class="border border-[rgba(248,244,236,0.22)] text-[#F8F4EC]/75 hover:border-[#C3E4DC] px-2.5 py-1 font-mono text-[10px] tracking-[0.12em] uppercase transition">
+                Cross-Domain Text
+              </button>
             </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 font-mono text-[10px] text-[#F8F4EC]/80">
+              <label class="block space-y-1.5">
+                <div class="flex justify-between tracking-[0.14em] uppercase">
+                  <span>CONTEXT &amp; &Delta;EMOTION</span>
+                  <span id="mono-depth-val" class="text-[#C3E4DC]">80%</span>
+                </div>
+                <input id="mono-depth" type="range" min="15" max="100" step="5" value="80" class="inspector-range" oninput="updateMonographSandbox()" />
+              </label>
+
+              <label class="block space-y-1.5">
+                <div class="flex justify-between tracking-[0.14em] uppercase">
+                  <span>FRICTIONLESS ITERATIONS</span>
+                  <span id="mono-iter-val" class="text-[#CFC0EC]">25%</span>
+                </div>
+                <input id="mono-iter" type="range" min="10" max="100" step="5" value="25" class="inspector-range" oninput="updateMonographSandbox()" />
+              </label>
+            </div>
+
+            <div id="mono-readout" class="space-y-3 border-t border-[rgba(248,244,236,0.14)] pt-3.5"></div>
+
+            <p class="text-[11px] text-[#F8F4EC]/65 leading-relaxed border-t border-[rgba(248,244,236,0.12)] pt-2.5">
+              <strong>Methodological Boundary:</strong> Treated as a qualitative design diagnostic rather than a physical law—measuring whether constructive human friction and historical depth survive rapid generative loops.
+            </p>
           </div>
 
           <div class="space-y-3 border-t border-[rgba(248,244,236,0.16)] pt-4">
@@ -991,7 +1032,7 @@
             <article class="pb-2">
               <div class="font-mono text-[10px] tracking-[0.18em] uppercase text-[#CFC0EC]">SAINT-CLAIRIX · LUMINOUS ATMOSPHERE</div>
               <h3 class="font-serif text-xl text-[#F8F4EC]">Saint-Clairix Light-Field &amp; Perceptual Poetics</h3>
-              <p class="mt-1 text-xs text-[#F8F4EC]/75">Visual studies on restrained atmospheric luminance, caustics, and calm spatial legibility.</p>
+              <p class="mt-1 text-xs text-[#F8F4EC]/75">Visual and literary studies on restrained atmospheric luminance, caustics, and calm spatial legibility.</p>
             </article>
           </div>
 
@@ -1024,6 +1065,7 @@
             </div>
           </div>
         `;
+        updateMonographSandbox();
       }
     }
 
@@ -1145,6 +1187,65 @@
           <ul class="space-y-1 text-xs text-[#F8F4EC]/85 list-disc pl-4 leading-relaxed">
             ${preset.checks.map((c) => `<li>${c}</li>`).join('')}
           </ul>
+        </div>
+      `;
+    }
+
+    // 03 Monograph & S-Heuristic Sandbox Handlers
+    function setMonographScenario(key) {
+      activeMonographKey = key;
+      ['clairix', 'spatial', 'translation'].forEach((k) => {
+        const btn = document.getElementById(`mono-preset-${k}`);
+        if (!btn) return;
+        btn.className = k === key
+          ? 'border border-[#C3E4DC] bg-[#C3E4DC]/15 text-[#C3E4DC] px-2.5 py-1 font-mono text-[10px] tracking-[0.12em] uppercase transition'
+          : 'border border-[rgba(248,244,236,0.22)] text-[#F8F4EC]/75 hover:border-[#C3E4DC] px-2.5 py-1 font-mono text-[10px] tracking-[0.12em] uppercase transition';
+      });
+      updateMonographSandbox();
+    }
+
+    function updateMonographSandbox() {
+      const depthEl = document.getElementById('mono-depth');
+      const iterEl = document.getElementById('mono-iter');
+      const outEl = document.getElementById('mono-readout');
+      if (!depthEl || !iterEl || !outEl) return;
+
+      const depth = parseInt(depthEl.value, 10);
+      const iter = parseInt(iterEl.value, 10);
+      document.getElementById('mono-depth-val').textContent = `${depth}%`;
+      document.getElementById('mono-iter-val').textContent = `${iter}%`;
+
+      const preset = MONOGRAPH_SCENARIOS[activeMonographKey] || MONOGRAPH_SCENARIOS.clairix;
+      const sScore = ((depth * depth) / (iter * 35)).toFixed(2);
+      const retention = Math.max(18, Math.min(96, Math.round(depth * 0.78 - iter * 0.32 + 28)));
+
+      let regimeLabel = 'REGIME I · BALANCED CRAFT & AGENCY';
+      if (parseFloat(sScore) >= 2.2) {
+        regimeLabel = 'REGIME II · HIGH-RESONANCE ANCHOR';
+      } else if (parseFloat(sScore) < 0.85) {
+        regimeLabel = 'REGIME 0 · HIGH-ITERATION DILUTION RISK';
+      }
+
+      outEl.innerHTML = `
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 font-mono text-[10px]">
+          <div class="border border-[rgba(248,244,236,0.14)] p-2.5">
+            <div class="text-[#F8F4EC]/55 uppercase">S-INDEX RATIO</div>
+            <div class="mt-1 text-[#C3E4DC] font-medium">${sScore}</div>
+          </div>
+          <div class="border border-[rgba(248,244,236,0.14)] p-2.5">
+            <div class="text-[#F8F4EC]/55 uppercase">OUTPUT REGIME</div>
+            <div class="mt-1 text-[#CFC0EC] font-medium">${regimeLabel}</div>
+          </div>
+          <div class="border border-[rgba(248,244,236,0.14)] p-2.5">
+            <div class="text-[#F8F4EC]/55 uppercase">ATTENTION RETENTION</div>
+            <div class="mt-1 text-[#F8F4EC] font-medium">${retention}%</div>
+          </div>
+        </div>
+        <div class="border-l-2 border-[#C3E4DC] pl-3 space-y-1">
+          <div class="font-mono text-[10px] tracking-[0.16em] uppercase text-[#CFC0EC]">
+            ${preset.label} · ${preset.contextTag}
+          </div>
+          <p class="text-xs text-[#F8F4EC]/85 leading-relaxed">${preset.insight}</p>
         </div>
       `;
     }
