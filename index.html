@@ -48,7 +48,7 @@
       padding: 0;
       width: 100%;
       min-height: 100%;
-      background: radial-gradient(circle at 68% 30%, #1F2B42 0%, #101624 56%, #090D15 100%);
+      background: radial-gradient(circle at 65% 35%, #273854 0%, #131B2C 58%, #0A0E17 100%);
       color: var(--ink-ivory);
       font-family: 'Plus Jakarta Sans', sans-serif;
       overflow-x: hidden;
@@ -70,8 +70,8 @@
       z-index: 2;
       pointer-events: none;
       background:
-        radial-gradient(circle at 24% 38%, rgba(9, 13, 21, 0.52) 0%, rgba(9, 13, 21, 0.08) 58%, rgba(9, 13, 21, 0.34) 100%),
-        linear-gradient(180deg, rgba(9, 13, 21, 0.32) 0%, rgba(9, 13, 21, 0.05) 50%, rgba(9, 13, 21, 0.42) 100%);
+        radial-gradient(circle at 22% 40%, rgba(9, 13, 21, 0.36) 0%, rgba(9, 13, 21, 0.04) 60%, rgba(9, 13, 21, 0.24) 100%),
+        linear-gradient(180deg, rgba(9, 13, 21, 0.22) 0%, rgba(9, 13, 21, 0.02) 50%, rgba(9, 13, 21, 0.30) 100%);
     }
 
     .stage-grain {
@@ -311,34 +311,34 @@
           <label class="block space-y-1.5">
             <div class="flex justify-between tracking-[0.16em] uppercase">
               <span>SILK FLOW</span>
-              <span id="readout-flow" class="text-[#C3E4DC]">1.10</span>
+              <span id="readout-flow" class="text-[#C3E4DC]">1.25</span>
             </div>
-            <input id="ctrl-flow" type="range" min="0.4" max="2.2" step="0.05" value="1.10" class="inspector-range" oninput="syncInspector()" />
+            <input id="ctrl-flow" type="range" min="0.4" max="2.2" step="0.05" value="1.25" class="inspector-range" oninput="syncInspector()" />
           </label>
 
           <label class="block space-y-1.5">
             <div class="flex justify-between tracking-[0.16em] uppercase">
               <span>LUMINANCE</span>
-              <span id="readout-lum" class="text-[#F8F4EC]">1.25</span>
+              <span id="readout-lum" class="text-[#F8F4EC]">1.35</span>
             </div>
-            <input id="ctrl-lum" type="range" min="0.85" max="1.75" step="0.05" value="1.25" class="inspector-range" oninput="syncInspector()" />
+            <input id="ctrl-lum" type="range" min="0.85" max="1.75" step="0.05" value="1.35" class="inspector-range" oninput="syncInspector()" />
           </label>
 
           <label class="block space-y-1.5">
             <div class="flex justify-between tracking-[0.16em] uppercase">
               <span>CAUSTIC SHEEN</span>
-              <span id="readout-caustic" class="text-[#CFC0EC]">0.88</span>
+              <span id="readout-caustic" class="text-[#CFC0EC]">1.10</span>
             </div>
-            <input id="ctrl-caustic" type="range" min="0.2" max="1.5" step="0.05" value="0.88" class="inspector-range" oninput="syncInspector()" />
+            <input id="ctrl-caustic" type="range" min="0.2" max="1.5" step="0.05" value="1.10" class="inspector-range" oninput="syncInspector()" />
           </label>
         </div>
 
         <div class="pt-1 border-t border-[rgba(248,244,236,0.12)] flex items-center justify-between font-mono text-[9px] tracking-[0.18em] uppercase text-[#F8F4EC]/50">
           <span>PALETTE · SLATE / TEAL / LAVENDER</span>
           <span class="flex items-center gap-1.5">
-            <span class="inline-block w-2 h-2 rounded-full bg-[#3A6B88]"></span>
-            <span class="inline-block w-2 h-2 rounded-full bg-[#245E4A]"></span>
-            <span class="inline-block w-2 h-2 rounded-full bg-[#CFC0EC]"></span>
+            <span class="inline-block w-2 h-2 rounded-full bg-[#6898C4]"></span>
+            <span class="inline-block w-2 h-2 rounded-full bg-[#3A987B]"></span>
+            <span class="inline-block w-2 h-2 rounded-full bg-[#D8C8F8]"></span>
           </span>
         </div>
       </aside>
@@ -354,7 +354,7 @@
   <!-- Drawer Backdrop -->
   <div id="drawer-scrim" onclick="closeLabDrawer()" class="fixed inset-0 z-40 bg-[#080B12]/55 opacity-0 pointer-events-none transition-opacity duration-300"></div>
 
-  <!-- Slide-Over Spatial Lab Drawer (Hosts Detailed Essays & Interactive Prototypes) -->
+  <!-- Slide-Over Spatial Lab Drawer -->
   <aside id="lab-drawer" aria-hidden="true">
     <div class="p-6 sm:p-9 space-y-7">
       <div class="flex items-start justify-between gap-4 border-b border-[rgba(248,244,236,0.18)] pb-4">
@@ -405,10 +405,10 @@
         summary: 'Extending Prof. Xiaohui Zou’s Parking-Mobile Carrier (PMC) framework into spatial topology, embodied human agency, and meaning-synchronous systems across urban and media contexts.',
         cta: 'OPEN PMC & SPATIAL LAB',
         colors: {
-          cDeep: new THREE.Color('#0E1522'),
-          cChampagne: new THREE.Color('#8BAAD0'),
-          cIvory: new THREE.Color('#245E4A'),
-          cCeladon: new THREE.Color('#CFC0EC'),
+          cDeep: new THREE.Color('#142036'),
+          cChampagne: new THREE.Color('#9BB8DE'),
+          cIvory: new THREE.Color('#347C66'),
+          cCeladon: new THREE.Color('#DCD0F8'),
         },
       },
       {
@@ -419,10 +419,10 @@
         summary: 'Deterministic industrial and compliance agent workflows for heavy-equipment export—unifying technical spec alignment, ASME and EU CE mapping, and overseas tender pre-audit.',
         cta: 'INSPECT EVOKA WORK AGENT',
         colors: {
-          cDeep: new THREE.Color('#0D1620'),
-          cChampagne: new THREE.Color('#7FA2C8'),
-          cIvory: new THREE.Color('#1E5643'),
-          cCeladon: new THREE.Color('#C7B7E8'),
+          cDeep: new THREE.Color('#122232'),
+          cChampagne: new THREE.Color('#92B4DC'),
+          cIvory: new THREE.Color('#2E755F'),
+          cCeladon: new THREE.Color('#D4C6F5'),
         },
       },
       {
@@ -433,10 +433,10 @@
         summary: 'From instrumental rationality to meaning-synchronous civilization—anchored by S = (ΔEmotion · Contextual Depth) / Iteration Count, Saint-Clairix light studies, portrait archive, and monograph PDF.',
         cta: 'OPEN MONOGRAPH & S LAW',
         colors: {
-          cDeep: new THREE.Color('#121422'),
-          cChampagne: new THREE.Color('#97B4D8'),
-          cIvory: new THREE.Color('#296852'),
-          cCeladon: new THREE.Color('#D5C7F0'),
+          cDeep: new THREE.Color('#191D34'),
+          cChampagne: new THREE.Color('#A6C2E6'),
+          cIvory: new THREE.Color('#3B8870'),
+          cCeladon: new THREE.Color('#E3D8FC'),
         },
       },
     ];
@@ -449,8 +449,8 @@
     // 2. THREE.JS SILK-CAUSTIC & LIQUID-RIBBON SHADER
     // =========================================================================
     let scene, camera, renderer, ribbonMesh, ribbonMaterial;
-    let pointerGoal = new THREE.Vector2(0.18, 0.08);
-    let pointerCurr = new THREE.Vector2(0.18, 0.08);
+    let pointerGoal = new THREE.Vector2(0.28, 0.12);
+    let pointerCurr = new THREE.Vector2(0.28, 0.12);
     let dragOffset = new THREE.Vector2(0.0, 0.0);
     let isPointerDown = false;
     let prevPointer = { x: 0, y: 0 };
@@ -474,19 +474,19 @@
       varying vec3 vViewPos;
 
       float ribbonField(vec2 p, float t) {
-        float primary = sin(p.x * 2.05 + t * 0.72 + cos(p.y * 1.65 - t * 0.48));
-        float secondary = cos(p.y * 2.65 - t * 0.58 + sin(p.x * 2.15 + t * 0.44));
-        float ribbonFold = sin((p.x * 1.25 - p.y * 1.55) + t * 0.36) * 0.55;
-        vec2 delta = p - uPointer * 2.35;
+        float primary = sin(p.x * 1.75 + t * 0.72 + cos(p.y * 1.45 - t * 0.48) * 1.4);
+        float secondary = cos(p.y * 2.25 - t * 0.58 + sin(p.x * 1.85 + t * 0.44) * 1.3);
+        float ribbonFold = sin((p.x * 1.15 - p.y * 1.45) + t * 0.36) * 0.65;
+        vec2 delta = p - uPointer * 2.4;
         float dist = length(delta);
-        float causticWave = exp(-dist * 1.55) * sin(dist * 6.5 - t * 2.4) * 0.20;
-        return (primary * 0.44 + secondary * 0.34 + ribbonFold * 0.22) * 0.46 + causticWave;
+        float causticWave = exp(-dist * 1.25) * sin(dist * 5.4 - t * 2.2) * 0.28;
+        return (primary * 0.45 + secondary * 0.35 + ribbonFold * 0.25) * 0.56 + causticWave;
       }
 
       void main() {
         vUv = uv;
         vec3 pos = position;
-        pos.xy += uDrag * 0.65;
+        pos.xy += uDrag * 0.75;
 
         float h = 0.025;
         float z0 = ribbonField(pos.xy, uTime * uFlow);
@@ -495,7 +495,7 @@
 
         pos.z += z0;
         vElevation = z0;
-        vCrest = clamp(length(vec2(zx - z0, zy - z0)) / h * 0.52, 0.0, 1.0);
+        vCrest = clamp(length(vec2(zx - z0, zy - z0)) / h * 0.62, 0.0, 1.0);
 
         vec3 nLocal = normalize(vec3(-(zx - z0) / h, -(zy - z0) / h, 1.0));
         vNormalView = normalize(normalMatrix * nLocal);
@@ -526,31 +526,31 @@
         vec3 N = normalize(vNormalView);
         vec3 V = normalize(vViewPos);
 
-        vec3 keyLight = normalize(vec3(0.58, 0.65, 0.84));
+        vec3 keyLight = normalize(vec3(0.55, 0.68, 0.85));
         vec3 halfVec = normalize(keyLight + V);
 
         float diff = max(dot(N, keyLight), 0.0);
-        float shininess = uSilkMode == 1 ? 38.0 : (uSilkMode == 2 ? 18.0 : 26.0);
+        float shininess = uSilkMode == 1 ? 32.0 : (uSilkMode == 2 ? 16.0 : 22.0);
         float spec = pow(max(dot(N, halfVec), 0.0), shininess);
-        float edgeSheen = pow(1.0 - max(dot(N, V), 0.0), 2.1);
+        float edgeSheen = pow(1.0 - max(dot(N, V), 0.0), 1.8);
 
-        float ribbonMix = smoothstep(-0.34, 0.44, vElevation);
-        float foldHighlight = smoothstep(0.16, 0.76, vCrest + ribbonMix * 0.42);
+        float ribbonMix = smoothstep(-0.42, 0.48, vElevation);
+        float foldHighlight = smoothstep(0.10, 0.68, vCrest + ribbonMix * 0.48);
 
-        float fA = sin(vUv.x * 16.0 + vElevation * 7.2 + uTime * 0.85);
-        float fB = cos(vUv.y * 14.0 - vElevation * 5.8 - uTime * 0.68);
-        float causticFilament = pow(max(0.0, 1.0 - abs(fA * 0.55 + fB * 0.45)), 8.5) * uCaustic;
+        float fA = sin(vUv.x * 13.5 + vElevation * 6.5 + uTime * 0.85);
+        float fB = cos(vUv.y * 11.5 - vElevation * 5.2 - uTime * 0.68);
+        float causticFilament = pow(max(0.0, 1.0 - abs(fA * 0.55 + fB * 0.45)), 5.2) * uCaustic;
 
-        vec3 baseTone = mix(uDeep, uIvory, clamp(ribbonMix * 0.52 + edgeSheen * 0.22, 0.0, 0.75));
-        vec3 coolSilk = mix(uChampagne, uCeladon, clamp(diff * 0.45 + foldHighlight * 0.55, 0.0, 1.0));
+        vec3 baseTone = mix(uDeep, uIvory, clamp(ribbonMix * 0.62 + edgeSheen * 0.25, 0.0, 0.82));
+        vec3 coolSilk = mix(uChampagne, uCeladon, clamp(diff * 0.42 + foldHighlight * 0.58, 0.0, 1.0));
 
-        vec3 color = mix(baseTone, coolSilk, foldHighlight * 0.72);
-        color += mix(uChampagne, uCeladon, 0.5) * spec * 0.42;
-        color += uCeladon * causticFilament * 0.38;
-        color += uChampagne * edgeSheen * 0.24;
+        vec3 color = mix(baseTone, coolSilk, clamp(foldHighlight * 0.78 + ribbonMix * 0.22, 0.0, 0.92));
+        color += mix(uChampagne, uCeladon, 0.55) * spec * 0.48;
+        color += uCeladon * causticFilament * 0.48;
+        color += uChampagne * edgeSheen * 0.30;
 
         color *= uLuminance;
-        color = clamp(color, vec3(0.06), vec3(0.98));
+        color = clamp(color, vec3(0.10), vec3(0.99));
 
         gl_FragColor = vec4(color, 1.0);
       }
@@ -569,17 +569,17 @@
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
       stage.appendChild(renderer.domElement);
 
-      const geometry = new THREE.PlaneGeometry(7.8, 5.4, 160, 120);
+      const geometry = new THREE.PlaneGeometry(8.0, 5.6, 160, 120);
       ribbonMaterial = new THREE.ShaderMaterial({
         vertexShader,
         fragmentShader,
         uniforms: {
           uTime: { value: 0 },
-          uFlow: { value: 1.10 },
-          uLuminance: { value: 1.25 },
-          uCaustic: { value: 0.88 },
+          uFlow: { value: 1.25 },
+          uLuminance: { value: 1.35 },
+          uCaustic: { value: 1.10 },
           uSilkMode: { value: 0 },
-          uPointer: { value: new THREE.Vector2(0.18, 0.08) },
+          uPointer: { value: new THREE.Vector2(0.28, 0.12) },
           uDrag: { value: new THREE.Vector2(0.0, 0.0) },
           uDeep: { value: activeColors.cDeep },
           uChampagne: { value: activeColors.cChampagne },
@@ -599,7 +599,8 @@
         pointerGoal.set(nx, ny);
 
         if (ring) {
-          ring.style.left = `${e.clientX}px`; ring.style.top = `${e.clientY}px`;
+          ring.style.left = `${e.clientX}px`;
+          ring.style.top = `${e.clientY}px`;
         }
 
         if (isPointerDown) {
@@ -674,7 +675,90 @@
       const hero = document.getElementById('act-hero');
 
       for (let i = 0; i < 3; i++) {
-        const nav = document.getElementById(`nav-act-${i}`); if (!nav) continue; nav.className = i === idx ? 'text-[#F8F4EC] border-b border-[#C3E4DC] pb-1 transition' : 'text-[#F8F4EC]/65 hover:text-[#F8F4EC] pb-1 transition'; }  if (hero) { hero.classList.add('act-fade-out'); setTimeout(() => { document.getElementById('act-index').textContent = act.index; document.getElementById('act-kicker').textContent = act.kicker; document.getElementById('act-headline').innerHTML = act.headlineHTML; document.getElementById('act-summary').textContent = act.summary; document.getElementById('act-cta-text').textContent = act.cta; hero.classList.remove('act-fade-out'); }, 180); } }  function cycleSilkMode() { activeSilkModeIndex = (activeSilkModeIndex + 1) \% SILK_MODES.length; document.getElementById('silk-mode-label').textContent = SILK_MODES[activeSilkModeIndex];  const flowCtrl = document.getElementById('ctrl-flow'); const causticCtrl = document.getElementById('ctrl-caustic'); if (activeSilkModeIndex === 0) { flowCtrl.value = '1.10'; causticCtrl.value = '0.88'; } else if (activeSilkModeIndex === 1) { flowCtrl.value = '1.45'; causticCtrl.value = '1.25'; } else { flowCtrl.value = '0.80'; causticCtrl.value = '0.60'; } syncInspector(); }  function syncInspector() { const flow = parseFloat(document.getElementById('ctrl-flow').value); const lum = parseFloat(document.getElementById('ctrl-lum').value); const caustic = parseFloat(document.getElementById('ctrl-caustic').value);  document.getElementById('readout-flow').textContent = flow.toFixed(2); document.getElementById('readout-lum').textContent = lum.toFixed(2); document.getElementById('readout-caustic').textContent = caustic.toFixed(2);  if (ribbonMaterial) { ribbonMaterial.uniforms.uFlow.value = flow; ribbonMaterial.uniforms.uLuminance.value = lum; ribbonMaterial.uniforms.uCaustic.value = caustic; } }  function resetInspector() { document.getElementById('ctrl-flow').value = '1.10'; document.getElementById('ctrl-lum').value = '1.25'; document.getElementById('ctrl-caustic').value = '0.88'; dragOffset.set(0, 0); syncInspector(); }  function openLabDrawer(tabKey) { const targetTab = tabKey \vert{}\vert{} ACTS[activeActIndex].tab; selectDrawerTab(targetTab); document.getElementById('lab-drawer').classList.add('open'); document.getElementById('lab-drawer').setAttribute('aria-hidden', 'false'); const scrim = document.getElementById('drawer-scrim'); scrim.classList.remove('opacity-0', 'pointer-events-none'); scrim.classList.add('opacity-100'); }  function closeLabDrawer() { document.getElementById('lab-drawer').classList.remove('open'); document.getElementById('lab-drawer').setAttribute('aria-hidden', 'true'); const scrim = document.getElementById('drawer-scrim'); scrim.classList.add('opacity-0', 'pointer-events-none'); scrim.classList.remove('opacity-100'); }  function selectDrawerTab(tabKey) { ['carrier', 'evoka', 'monograph'].forEach((k) => { const btn = document.getElementById(`drawer-tab-${k}`);
+        const nav = document.getElementById(`nav-act-${i}`);
+        if (!nav) continue;
+        nav.className = i === idx
+          ? 'text-[#F8F4EC] border-b border-[#C3E4DC] pb-1 transition'
+          : 'text-[#F8F4EC]/65 hover:text-[#F8F4EC] pb-1 transition';
+      }
+
+      if (hero) {
+        hero.classList.add('act-fade-out');
+        setTimeout(() => {
+          document.getElementById('act-index').textContent = act.index;
+          document.getElementById('act-kicker').textContent = act.kicker;
+          document.getElementById('act-headline').innerHTML = act.headlineHTML;
+          document.getElementById('act-summary').textContent = act.summary;
+          document.getElementById('act-cta-text').textContent = act.cta;
+          hero.classList.remove('act-fade-out');
+        }, 180);
+      }
+    }
+
+    function cycleSilkMode() {
+      activeSilkModeIndex = (activeSilkModeIndex + 1) % SILK_MODES.length;
+      document.getElementById('silk-mode-label').textContent = SILK_MODES[activeSilkModeIndex];
+
+      const flowCtrl = document.getElementById('ctrl-flow');
+      const causticCtrl = document.getElementById('ctrl-caustic');
+      if (activeSilkModeIndex === 0) {
+        flowCtrl.value = '1.25';
+        causticCtrl.value = '1.10';
+      } else if (activeSilkModeIndex === 1) {
+        flowCtrl.value = '1.50';
+        causticCtrl.value = '1.35';
+      } else {
+        flowCtrl.value = '0.90';
+        causticCtrl.value = '0.85';
+      }
+      syncInspector();
+    }
+
+    function syncInspector() {
+      const flow = parseFloat(document.getElementById('ctrl-flow').value);
+      const lum = parseFloat(document.getElementById('ctrl-lum').value);
+      const caustic = parseFloat(document.getElementById('ctrl-caustic').value);
+
+      document.getElementById('readout-flow').textContent = flow.toFixed(2);
+      document.getElementById('readout-lum').textContent = lum.toFixed(2);
+      document.getElementById('readout-caustic').textContent = caustic.toFixed(2);
+
+      if (ribbonMaterial) {
+        ribbonMaterial.uniforms.uFlow.value = flow;
+        ribbonMaterial.uniforms.uLuminance.value = lum;
+        ribbonMaterial.uniforms.uCaustic.value = caustic;
+      }
+    }
+
+    function resetInspector() {
+      document.getElementById('ctrl-flow').value = '1.25';
+      document.getElementById('ctrl-lum').value = '1.35';
+      document.getElementById('ctrl-caustic').value = '1.10';
+      dragOffset.set(0, 0);
+      syncInspector();
+    }
+
+    function openLabDrawer(tabKey) {
+      const targetTab = tabKey || ACTS[activeActIndex].tab;
+      selectDrawerTab(targetTab);
+      document.getElementById('lab-drawer').classList.add('open');
+      document.getElementById('lab-drawer').setAttribute('aria-hidden', 'false');
+      const scrim = document.getElementById('drawer-scrim');
+      scrim.classList.remove('opacity-0', 'pointer-events-none');
+      scrim.classList.add('opacity-100');
+    }
+
+    function closeLabDrawer() {
+      document.getElementById('lab-drawer').classList.remove('open');
+      document.getElementById('lab-drawer').setAttribute('aria-hidden', 'true');
+      const scrim = document.getElementById('drawer-scrim');
+      scrim.classList.add('opacity-0', 'pointer-events-none');
+      scrim.classList.remove('opacity-100');
+    }
+
+    function selectDrawerTab(tabKey) {
+      ['carrier', 'evoka', 'monograph'].forEach((k) => {
+        const btn = document.getElementById(`drawer-tab-${k}`);
         if (!btn) return;
         btn.className = k === tabKey
           ? 'border border-[#C3E4DC] bg-[#C3E4DC] text-[#0B0F18] px-3.5 py-1.5 font-mono text-[10px] tracking-[0.18em] uppercase font-medium transition'
@@ -692,4 +776,167 @@
               PARKING-MOBILE CARRIER (PMC) &amp; MY EXTENSION
             </div>
             <p class="text-xs sm:text-sm font-light leading-relaxed text-[#F8F4EC]/85">
-              Prof. Xiaohui Zou’s Parking-Mobile Carrier (PMC) framework—grounded in Synergetic Intelligence / Smart System Studied (SSS), ordinal logic, and triadic AI coordination—overcomes the historical divide
+              Prof. Xiaohui Zou’s Parking-Mobile Carrier (PMC) framework—grounded in Synergetic Intelligence / Smart System Studied (SSS), ordinal logic, and triadic AI coordination—overcomes the historical divide between static buildings and mobile vehicles by defining a third spatial species: a carrier that serves as a habitat when parked and a mobile vessel in transit. Through a three-layer architecture (habitat-type robots, vehicle-type robots, and infrastructure AI), a three-step progression from internal space reconfiguration to proximal interconnection and wide-area fusion, a “shell ownership, service rental” model, and amphibious emergency escape capability, PMC reimagines spatial reuse, micro-low-altitude governance, and energy efficiency.
+            </p>
+            <p class="text-xs sm:text-sm font-light leading-relaxed text-[#F8F4EC]/85">
+              Building upon PMC’s structural and computational foundation, my innovation centers on meaning synchronization, human agency, and cross-domain translation. First, I connect PMC’s spatial redefinition and multi-level mobility with phenomenological questions of agency and meaning synchronization—asking how embodied experience and contextual depth resist frictionless algorithmic dilution so spatial systems remain human-centered rather than purely instrumental. Second, I translate PMC’s macro-system concepts into accessible spatial-topological prototypes, media narratives, and practical workflows across urban environments, intelligent interfaces, and real-world compliance—enabling “living spaces” to carry not only mobility and resilience, but shared human meaning.
+            </p>
+          </div>
+
+          <div class="space-y-2.5">
+            <label for="carrier-input" class="block font-mono text-[10px] tracking-[0.2em] uppercase text-[#C3E4DC]">
+              Interactive Topology Mapper · Spatial &amp; Carrier Scenario
+            </label>
+            <textarea id="carrier-input" rows="3" oninput="runCarrierMapping()" class="w-full border border-[rgba(248,244,236,0.24)] bg-[#0C121D]/85 p-3 text-sm text-[#F8F4EC] focus:border-[#C3E4DC] focus:outline-none">Shared low-carbon thermal micro-hub coupled with walkable civic street topology.</textarea>
+          </div>
+          <div id="carrier-output" class="space-y-3 border-t border-[rgba(248,244,236,0.16)] pt-4"></div>
+        `;
+        runCarrierMapping();
+      } else if (tabKey === 'evoka') {
+        document.getElementById('drawer-heading').textContent = '02 · Evoka Work (Industrial & Compliance Agent)';
+        body.innerHTML = `
+          <p class="text-sm font-light leading-relaxed text-[#F8F4EC]/85">
+            A structured AI workflow and compliance agent system built for heavy-equipment export—translating complex technical specifications, international standards, and cross-border tender requirements into auditable deliverables.
+          </p>
+          <div class="space-y-3.5">
+            <div class="border border-[rgba(248,244,236,0.18)] bg-[#0C121D]/70 p-4 space-y-1.5">
+              <div class="font-mono text-[10px] tracking-[0.2em] uppercase text-[#C3E4DC]">01 · INDUSTRIAL SPECIFICATION ALIGNMENT</div>
+              <p class="text-xs text-[#F8F4EC]/80">Aligns boiler, thermal, and process parameters (evaporation capacity, design pressure, efficiency ratings, and emissions) across bilingual engineering specs.</p>
+            </div>
+            <div class="border border-[rgba(248,244,236,0.18)] bg-[#0C121D]/70 p-4 space-y-1.5">
+              <div class="font-mono text-[10px] tracking-[0.2em] uppercase text-[#CFC0EC]">02 · ASME &amp; EU CE COMPLIANCE AGENT</div>
+              <p class="text-xs text-[#F8F4EC]/80">Maps pressure-boundary and safety requirements against ASME Boiler &amp; Pressure Vessel codes and EU CE (PED 2014/68/EU) conformity criteria.</p>
+            </div>
+            <div class="border border-[rgba(248,244,236,0.18)] bg-[#0C121D]/70 p-4 space-y-1.5">
+              <div class="font-mono text-[10px] tracking-[0.2em] uppercase text-[#F8F4EC]">03 · OVERSEAS TENDER PRE-AUDIT</div>
+              <p class="text-xs text-[#F8F4EC]/80">Audits overseas tender packages and RFQs for technical deviations, code gaps, and high-risk commercial clauses.</p>
+            </div>
+          </div>
+        `;
+      } else {
+        document.getElementById('drawer-heading').textContent = '03 · Monograph, S Law & Saint-Clairix';
+        body.innerHTML = `
+          <p class="text-sm font-light leading-relaxed text-[#F8F4EC]/85">
+            Berggruen essay and monograph framework: <em>First Phenomenological Law of the New Axial Age—From Instrumental Rationality to Meaning-Synchronous Civilization</em>, pairing Saint-Clairix light studies, portrait archive, and monograph excerpt.
+          </p>
+
+          <div class="border border-[rgba(195,228,220,0.32)] bg-[#0C121D]/85 p-4 space-y-2.5">
+            <div class="font-mono text-[10px] tracking-[0.2em] uppercase text-[#C3E4DC]">CIVILIZATIONAL SYNCHRONIZATION INDEX · S LAW</div>
+            <div class="font-mono text-sm sm:text-base text-[#F8F4EC] tracking-wide">
+              S = (&Delta;Emotion &middot; Contextual Depth) / Iteration Count
+            </div>
+            <p class="text-xs text-[#F8F4EC]/75 leading-relaxed">
+              Numerator: embodied emotion/value resonance (&Delta;Emotion) and historical-cultural depth (Contextual Depth); Denominator: computational/iteration steps (Iteration Count). As Iteration Count &rarr; 0 under high existential resonance, semantic wormhole collapse emerges against frictionless “AI Slop” dilution.
+            </p>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1 font-mono text-[9px] tracking-[0.12em] text-[#F8F4EC]/75">
+              <div class="border border-[rgba(248,244,236,0.14)] p-2">
+                <div class="text-[#CFC0EC]">TYPE 0</div>
+                <div>Symbolic Splicing</div>
+              </div>
+              <div class="border border-[rgba(248,244,236,0.14)] p-2">
+                <div class="text-[#C3E4DC]">TYPE I (S &gt; 1)</div>
+                <div>Embodied Local</div>
+              </div>
+              <div class="border border-[rgba(248,244,236,0.14)] p-2">
+                <div class="text-[#CFC0EC]">TYPE II</div>
+                <div>Semantic Wormhole</div>
+              </div>
+              <div class="border border-[rgba(248,244,236,0.14)] p-2">
+                <div class="text-[#C3E4DC]">TYPE III</div>
+                <div>Omega Resonance</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-3 border-t border-[rgba(248,244,236,0.16)] pt-4">
+            <article class="border-b border-[rgba(248,244,236,0.14)] pb-3">
+              <div class="font-mono text-[10px] tracking-[0.18em] uppercase text-[#C3E4DC]">BERGGRUEN ESSAY · TWO 600-YEAR AXIAL SHIFTS</div>
+              <h3 class="font-serif text-xl text-[#F8F4EC]">From Instrumental Rationality to Meaning-Synchronous Civilization</h3>
+              <p class="mt-1 text-xs text-[#F8F4EC]/75">Re-anchoring carbon-based agency, physical friction, and existential gravity beyond frictionless algorithmic loops.</p>
+            </article>
+            <article class="pb-2">
+              <div class="font-mono text-[10px] tracking-[0.18em] uppercase text-[#CFC0EC]">SAINT-CLAIRIX · LUMINOUS ATMOSPHERE</div>
+              <h3 class="font-serif text-xl text-[#F8F4EC]">Saint-Clairix Light-Field &amp; Perceptual Poetics</h3>
+              <p class="mt-1 text-xs text-[#F8F4EC]/75">Exploring low-friction atmospheric luminance, caustics, and quiet editorial poise in human-centered spaces.</p>
+            </article>
+          </div>
+
+          <div class="space-y-3 pt-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="font-mono text-[10px] tracking-[0.2em] uppercase text-[#C3E4DC]">PORTRAIT ARCHIVE · LANDSCAPE</span>
+              <div class="flex items-center gap-2">
+                <a
+                  href="./Hongjing_Fang_Monograph_Excerpt.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="border border-[rgba(195,228,220,0.4)] hover:border-[#C3E4DC] px-3 py-1 font-mono text-[10px] tracking-[0.16em] uppercase text-[#C3E4DC] transition"
+                >
+                  OPEN PDF &nearr;
+                </a>
+                <label class="border border-[rgba(248,244,236,0.3)] hover:border-[#C3E4DC] px-3 py-1 font-mono text-[10px] tracking-[0.16em] uppercase text-[#F8F4EC] cursor-pointer transition">
+                  PREVIEW LOCAL
+                  <input type="file" accept="image/*" class="hidden" onchange="previewPortraitFile(event)" />
+                </label>
+              </div>
+            </div>
+            <div class="border border-[rgba(248,244,236,0.2)] bg-[#0C121D]/75 overflow-hidden">
+              <img
+                id="portrait-preview-img"
+                src="./portrait-atmosphere.jpg"
+                onerror="this.onerror=null;this.src='https://placehold.co/800x500/161E2E/C3E4DC?text=PORTRAIT+ATMOSPHERE';"
+                alt="Hongjing Fang — Portrait Atmosphere"
+                class="w-full h-56 object-cover"
+              />
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function runCarrierMapping() {
+      const input = document.getElementById('carrier-input');
+      const output = document.getElementById('carrier-output');
+      if (!input || !output) return;
+      const text = input.value.trim() || 'Parking-Mobile Carrier node';
+      const tokens = text.split(/\s+/).filter(Boolean).length;
+
+      output.innerHTML = `
+        <div class="border-l-2 border-[#C3E4DC] pl-3.5 space-y-1">
+          <div class="font-mono text-[10px] tracking-[0.2em] uppercase text-[#C3E4DC]">LAYER 01 · HABITAT &amp; INTERNAL TOPOLOGY</div>
+          <p class="text-xs text-[#F8F4EC]/85">Encodes "${text}" across ${tokens} structural tokens into a reconfigurable habitat-carrier topology.</p>
+        </div>
+        <div class="border-l-2 border-[#CFC0EC] pl-3.5 space-y-1">
+          <div class="font-mono text-[10px] tracking-[0.2em] uppercase text-[#CFC0EC]">LAYER 02 · PROXIMAL MOBILITY &amp; MEANING</div>
+          <p class="text-xs text-[#F8F4EC]/85">Connects local spatial affordances, multi-modal movement, and human agency without collapsing into pure automation.</p>
+        </div>
+        <div class="border-l-2 border-[#8BAAD0] pl-3.5 space-y-1">
+          <div class="font-mono text-[10px] tracking-[0.2em] uppercase text-[#8BAAD0]">LAYER 03 · WIDE-AREA &amp; MEDIA TRANSLATION</div>
+          <p class="text-xs text-[#F8F4EC]/85">Supports cross-domain urban prototyping, media communication, and meaning-synchronous system design.</p>
+        </div>
+      `;
+    }
+
+    function previewPortraitFile(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = document.getElementById('portrait-preview-img');
+        if (img && e.target && typeof e.target.result === 'string') {
+          img.src = e.target.result;
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeLabDrawer();
+    });
+
+    window.addEventListener('load', () => {
+      initThreeStage();
+      syncInspector();
+    });
+  </script>
+</body>
+</html>
