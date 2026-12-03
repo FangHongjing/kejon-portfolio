@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>kejon.ai — Kejon Intelligent Systems | Spatial Research & City Science</title>
+  <title>kejon.ai — Kejon Intelligent Systems | Spatial Research &amp; City Science</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -185,7 +185,7 @@
           <button type="button" onclick="switchAct(0)" class="text-[#F8F4EC] font-medium hover:text-[#E8CFA2] transition">
             KEJON.AI
           </button>
-          <span class="text-[#F8F4EC]/55">HONGJING FANG</span>
+          <span class="text-[#F8F4EC]/55">HONGJING FANG · CITY SCIENCE 2.0</span>
         </div>
 
         <nav aria-label="Portfolio Pillars" class="flex items-center gap-6 sm:gap-8 font-mono text-[11px] tracking-[0.16em]">
@@ -219,6 +219,15 @@
         >
           SPATIAL LAB
         </button>
+
+        <a
+          href="./Hongjing_Fang_Monograph_Excerpt.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="border border-[rgba(248,244,236,0.26)] bg-[#111724]/80 hover:border-[#C3E4DC] px-3.5 py-2 font-mono text-[10px] tracking-[0.2em] uppercase text-[#C3E4DC] transition"
+        >
+          MONOGRAPH PDF &nearr;
+        </a>
       </div>
     </div>
 
@@ -229,16 +238,16 @@
         <div class="flex flex-wrap items-center gap-3 font-mono text-[11px] tracking-[0.22em] uppercase text-[#E8CFA2]">
           <span id="act-index">01 / 03</span>
           <span class="h-px w-8 bg-[#E8CFA2]/60"></span>
-          <span id="act-kicker">LINGUISTIC–SPATIAL MODELING · RESIDENT-FORM CARRIER</span>
+          <span id="act-kicker">SPATIAL TOPOLOGY · RESIDENT-FORM CARRIER</span>
         </div>
 
         <h1 id="act-headline" class="font-serif text-5xl sm:text-6xl lg:text-7xl font-normal leading-[1.03] tracking-tight text-[#F8F4EC] drop-shadow-[0_2px_18px_rgba(0,0,0,0.35)]">
-          Virtual Resident-Form<br />
+          Resident-Form<br />
           <span class="italic text-[#E8CFA2]">Carrier</span>
         </h1>
 
         <p id="act-summary" class="max-w-2xl text-sm sm:text-base font-light leading-relaxed text-[#F8F4EC]/85">
-          Computational modeling of Prof. Xiaohui Zou’s (邹晓辉) Resident-Form Carrier manuscripts—translating urban intent, spatial affordances, and discourse structures into interactive topologies for City Science.
+          Translating Prof. Xiaohui Zou’s (邹晓辉) Resident-Form Carrier framework into spatial topology and embodied urban carriers—coupling linguistic form (驻形), semantic meaning (载意), and operational function (履用) for City Science.
         </p>
 
         <!-- Three-Column Index Strip -->
@@ -248,7 +257,7 @@
               01 · RESIDENT-FORM CARRIER
             </div>
             <div class="mt-1 text-xs text-[#F8F4EC]/80 group-hover:text-[#F8F4EC] transition">
-              Linguistic &amp; Spatial Topology Lab
+              Spatial Topology &amp; Carrier Modeling
             </div>
           </button>
 
@@ -257,16 +266,16 @@
               02 · EVOKA WORK AGENTS
             </div>
             <div class="mt-1 text-xs text-[#F8F4EC]/80 group-hover:text-[#F8F4EC] transition">
-              Spec., ASME/CE &amp; Tender Pre-Audit
+              Industrial Spec, ASME/CE &amp; Tender Audit
             </div>
           </button>
 
           <button type="button" onclick="openLabDrawer('monograph')" class="text-left group">
             <div class="font-mono text-[10px] tracking-[0.2em] uppercase text-[#F8F4EC]">
-              03 · CULTURAL MONOGRAPH
+              03 · MONOGRAPH &amp; SAINT-CLAIRIX
             </div>
             <div class="mt-1 text-xs text-[#F8F4EC]/80 group-hover:text-[#F8F4EC] transition">
-              Essays &amp; Portrait Visual Archive
+              S Heuristic, Essays, Portrait &amp; PDF
             </div>
           </button>
         </div>
@@ -338,7 +347,7 @@
     <!-- Bottom Status Bar -->
     <footer class="flex flex-wrap items-center justify-between gap-4 border-t border-[rgba(248,244,236,0.12)] pt-3 font-mono text-[10px] tracking-[0.2em] uppercase text-[#F8F4EC]/55">
       <span>KEJON INTELLIGENT SYSTEMS · KEJON.AI</span>
-      <span>CITY SCIENCE · LINGUISTIC TOPOLOGY · INDUSTRIAL AGENTS</span>
+      <span>MIT MEDIA LAB · CITY SCIENCE 2.0 · HONGJING FANG</span>
     </footer>
   </div>
 
@@ -351,10 +360,10 @@
       <div class="flex items-start justify-between gap-4 border-b border-[rgba(248,244,236,0.18)] pb-4">
         <div>
           <div class="font-mono text-[10px] tracking-[0.22em] uppercase text-[#E8CFA2]">
-            KEJON SPATIAL LAB · CITY SCIENCE
+            KEJON SPATIAL LAB · CITY SCIENCE 2.0
           </div>
           <h2 id="drawer-heading" class="mt-1 font-serif text-3xl text-[#F8F4EC]">
-            Virtual Resident-Form Carrier
+            Resident-Form Carrier
           </h2>
         </div>
         <button
@@ -372,10 +381,10 @@
           01 · Resident-Form Carrier
         </button>
         <button type="button" id="drawer-tab-evoka" onclick="selectDrawerTab('evoka')" class="border border-[rgba(248,244,236,0.22)] text-[#F8F4EC]/80 hover:border-[#E8CFA2] px-3.5 py-1.5 font-mono text-[10px] tracking-[0.18em] uppercase transition">
-          02 · Evoka Work Agents
+          02 · Evoka Work
         </button>
         <button type="button" id="drawer-tab-monograph" onclick="selectDrawerTab('monograph')" class="border border-[rgba(248,244,236,0.22)] text-[#F8F4EC]/80 hover:border-[#E8CFA2] px-3.5 py-1.5 font-mono text-[10px] tracking-[0.18em] uppercase transition">
-          03 · Monograph &amp; Portrait
+          03 · Monograph &amp; Saint-Clairix
         </button>
       </div>
 
@@ -385,15 +394,15 @@
 
   <script>
     // =========================================================================
-    // 1. THREE-PILLAR CONTENT & THREE-TONE LUMINOUS PALETTE
+    // 1. THREE-PILLAR 2.0 CONTENT & THREE-TONE LUMINOUS PALETTE
     // =========================================================================
     const ACTS = [
       {
         index: '01 / 03',
         tab: 'carrier',
-        kicker: 'LINGUISTIC–SPATIAL MODELING · RESIDENT-FORM CARRIER',
-        headlineHTML: 'Virtual Resident-Form<br /><span class="italic text-[#E8CFA2]">Carrier</span>',
-        summary: 'Computational modeling of Prof. Xiaohui Zou’s (邹晓辉) Resident-Form Carrier manuscripts—translating urban intent, spatial affordances, and discourse structures into interactive topologies for City Science.',
+        kicker: 'SPATIAL TOPOLOGY · RESIDENT-FORM CARRIER',
+        headlineHTML: 'Resident-Form<br /><span class="italic text-[#E8CFA2]">Carrier</span>',
+        summary: 'Translating Prof. Xiaohui Zou’s (邹晓辉) Resident-Form Carrier framework into spatial topology and embodied urban carriers—coupling linguistic form (驻形), semantic meaning (载意), and operational function (履用) for City Science.',
         cta: 'OPEN CARRIER & SPATIAL LAB',
         colors: {
           cDeep: new THREE.Color('#0E1522'),
@@ -405,10 +414,10 @@
       {
         index: '02 / 03',
         tab: 'evoka',
-        kicker: 'INDUSTRIAL AI AGENT WORKFLOWS · EVOKA WORK',
-        headlineHTML: 'Evoka Work<br /><span class="italic text-[#CFC0EC]">Agent Workflows</span>',
-        summary: 'Standardized AI agent workflows for heavy-industry export: technical specification translation, ASME & EU CE compliance mapping, and overseas tender pre-auditing.',
-        cta: 'INSPECT EVOKA AGENT WORKFLOWS',
+        kicker: 'INDUSTRIAL & COMPLIANCE AGENT · EVOKA WORK',
+        headlineHTML: 'Evoka Work<br /><span class="italic text-[#CFC0EC]">Compliance Agent</span>',
+        summary: 'Deterministic industrial AI workflows for heavy-equipment export—unifying technical specification alignment, ASME & EU CE regulatory mapping, and overseas tender pre-audit.',
+        cta: 'INSPECT EVOKA WORK AGENT',
         colors: {
           cDeep: new THREE.Color('#0D1620'),
           cChampagne: new THREE.Color('#DFC699'),
@@ -419,10 +428,10 @@
       {
         index: '03 / 03',
         tab: 'monograph',
-        kicker: 'CULTURAL & EDITORIAL MONOGRAPH · ESSAYS & VISUAL ARCHIVE',
-        headlineHTML: 'Cultural &amp; Editorial<br /><span class="italic text-[#E8CFA2]">Monograph</span>',
-        summary: 'Cross-cultural essays and visual studies exploring how public narrative, aesthetic restraint, and everyday thresholds shape civic perception and human agency.',
-        cta: 'READ ESSAYS & PORTRAIT ARCHIVE',
+        kicker: 'PHILOSOPHICAL MONOGRAPH · S HEURISTIC & SAINT-CLAIRIX',
+        headlineHTML: 'Monograph &amp;<br /><span class="italic text-[#E8CFA2]">Saint-Clairix</span>',
+        summary: 'Philosophical essays, the S heuristic (S = α·I_n + β·A_s + γ·Ψ_t), Saint-Clairix light-field studies, portrait archive, and full monograph excerpt.',
+        cta: 'OPEN MONOGRAPH & SAINT-CLAIRIX',
         colors: {
           cDeep: new THREE.Color('#121422'),
           cChampagne: new THREE.Color('#ECD4A8'),
@@ -517,7 +526,6 @@
         vec3 N = normalize(vNormalView);
         vec3 V = normalize(vViewPos);
 
-        // Luminous key light & soft rim
         vec3 keyLight = normalize(vec3(0.58, 0.65, 0.84));
         vec3 halfVec = normalize(keyLight + V);
 
@@ -526,11 +534,9 @@
         float spec = pow(max(dot(N, halfVec), 0.0), shininess);
         float edgeSheen = pow(1.0 - max(dot(N, V), 0.0), 2.1);
 
-        // Three-tone luminous ribbon blending: Champagne Gold, Deep Emerald, Pale Lavender
         float ribbonMix = smoothstep(-0.34, 0.44, vElevation);
         float foldHighlight = smoothstep(0.16, 0.76, vCrest + ribbonMix * 0.42);
 
-        // Flowing caustic filaments
         float fA = sin(vUv.x * 16.0 + vElevation * 7.2 + uTime * 0.85);
         float fB = cos(vUv.y * 14.0 - vElevation * 5.8 - uTime * 0.68);
         float causticFilament = pow(max(0.0, 1.0 - abs(fA * 0.55 + fB * 0.45)), 8.5) * uCaustic;
@@ -543,7 +549,6 @@
         color += uCeladon * causticFilament * 0.38;
         color += uChampagne * edgeSheen * 0.24;
 
-        // Bright, luminous output without sleepy dark muddiness
         color *= uLuminance;
         color = clamp(color, vec3(0.06), vec3(0.98));
 
@@ -662,7 +667,7 @@
     }
 
     // =========================================================================
-    // 3. ACT SWITCHING, INSPECTOR & SPATIAL LAB DRAWER
+    // 3. ACT SWITCHING, INSPECTOR & SPATIAL LAB DRAWER (2.0 MODULES 01-03)
     // =========================================================================
     function switchAct(idx) {
       activeActIndex = idx;
@@ -764,76 +769,95 @@
       if (!body) return;
 
       if (tabKey === 'carrier') {
-        document.getElementById('drawer-heading').textContent = 'Virtual Resident-Form Carrier';
+        document.getElementById('drawer-heading').textContent = '01 · Resident-Form Carrier (Spatial Topology)';
         body.innerHTML = `
           <p class="text-sm font-light leading-relaxed text-[#F8F4EC]/85">
-            Based on Prof. Xiaohui Zou’s (邹晓辉) Resident-Form Carrier manuscripts, this interactive module models how language and spatial descriptions map into <strong class="text-[#E8CFA2]">Form (驻形)</strong>, <strong class="text-[#C3E4DC]">Meaning (载意)</strong>, and <strong class="text-[#F8F4EC]">Function (履用)</strong>.
+            Grounded in Prof. Xiaohui Zou’s (邹晓辉) Resident-Form Carrier manuscripts, this module models spatial topology and embodied carriers—mapping <strong class="text-[#E8CFA2]">Form (驻形)</strong>, <strong class="text-[#C3E4DC]">Meaning (载意)</strong>, and <strong class="text-[#F8F4EC]">Function (履用)</strong> across urban and linguistic fields.
           </p>
           <div class="space-y-2.5">
             <label for="carrier-input" class="block font-mono text-[10px] tracking-[0.2em] uppercase text-[#E8CFA2]">
-              Linguistic &amp; Spatial Scenario Input
+              Spatial Topology &amp; Carrier Scenario Input
             </label>
-            <textarea id="carrier-input" rows="3" class="w-full border border-[rgba(248,244,236,0.24)] bg-[#0C121D]/85 p-3 text-sm text-[#F8F4EC] focus:border-[#E8CFA2] focus:outline-none">Shared low-carbon thermal micro-hub integrated with walkable public streetscapes.</textarea>
-          <div class="space-y-1.5">
-            <div class="font-mono text-[10px] tracking-[0.2em] uppercase text-[#CFC0EC]">02 · ASME &amp; CE COMPLIANCE MAPPING</div>
-            <p class="text-xs text-[#F8F4EC]/80">Maps pressure-boundary requirements against ASME Boiler &amp; Pressure Vessel codes and EU CE (PED 2014/68/EU) conformity checklists.</p>
+            <textarea id="carrier-input" rows="3" oninput="runCarrierMapping()" class="w-full border border-[rgba(248,244,236,0.24)] bg-[#0C121D]/85 p-3 text-sm text-[#F8F4EC] focus:border-[#E8CFA2] focus:outline-none">Shared low-carbon thermal micro-hub coupled with walkable civic street topology.</textarea>
           </div>
           <div id="carrier-output" class="space-y-3 border-t border-[rgba(248,244,236,0.16)] pt-4"></div>
         `;
         runCarrierMapping();
       } else if (tabKey === 'evoka') {
-        document.getElementById('drawer-heading').textContent = 'Evoka Work Agent Workflows';
+        document.getElementById('drawer-heading').textContent = '02 · Evoka Work (Industrial & Compliance Agent)';
         body.innerHTML = `
           <p class="text-sm font-light leading-relaxed text-[#F8F4EC]/85">
-            Standardized AI agent workflows for heavy-industry export—converting public equipment catalogs and buyer RFQs into structured technical deliverables prior to deeper manufacturer data exchange.
+            Deterministic industrial &amp; compliance agent workflows for heavy-equipment export—transforming public equipment catalogs and buyer RFQs into structured engineering &amp; regulatory deliverables.
           </p>
           <div class="space-y-3.5">
             <div class="border border-[rgba(248,244,236,0.18)] bg-[#0C121D]/70 p-4 space-y-1.5">
-              <div class="font-mono text-[10px] tracking-[0.2em] uppercase text-[#E8CFA2]">01 · TECHNICAL SPEC TRANSLATION</div>
-              <p class="text-xs text-[#F8F4EC]/80">Aligns industrial boiler &amp; thermal parameters (rated evaporation t/h, design pressure MPa, efficiency %, emissions) across English and Chinese specification sheets.</p>
+              <div class="font-mono text-[10px] tracking-[0.2em] uppercase text-[#E8CFA2]">01 · INDUSTRIAL SPECIFICATION ALIGNMENT</div>
+              <p class="text-xs text-[#F8F4EC]/80">Aligns boiler, thermal &amp; process parameters (rated evaporation t/h, design pressure MPa, thermal efficiency %, emissions) across bilingual engineering specs.</p>
             </div>
             <div class="border border-[rgba(248,244,236,0.18)] bg-[#0C121D]/70 p-4 space-y-1.5">
-              <div class="font-mono text-[10px] tracking-[0.2em] uppercase text-[#C3E4DC]">02 · ASME &amp; CE COMPLIANCE MAPPING</div>
-              <p class="text-xs text-[#F8F4EC]/80">Maps pressure-boundary requirements against ASME Boiler &amp; Pressure Vessel codes and EU CE (PED 2014/68/EU) conformity checklists.</p>
+              <div class="font-mono text-[10px] tracking-[0.2em] uppercase text-[#C3E4DC]">02 · ASME &amp; EU CE COMPLIANCE AGENT</div>
+              <p class="text-xs text-[#F8F4EC]/80">Maps pressure-boundary and safety requirements against ASME Boiler &amp; Pressure Vessel codes and EU CE (PED 2014/68/EU) conformity criteria.</p>
             </div>
             <div class="border border-[rgba(248,244,236,0.18)] bg-[#0C121D]/70 p-4 space-y-1.5">
-              <div class="font-mono text-[10px] tracking-[0.2em] uppercase text-[#F8F4EC]">03 · OVERSEAS TENDER PRE-AUDIT</div>
-              <p class="text-xs text-[#F8F4EC]/80">Screens overseas RFQs and tender packages for technical deviations, certification gaps, and commercial risk clauses.</p>
+              <div class="font-mono text-[10px] tracking-[0.2em] uppercase text-[#CFC0EC]">03 · OVERSEAS TENDER PRE-AUDIT</div>
+              <p class="text-xs text-[#F8F4EC]/80">Audits overseas tender packages and RFQs for technical deviations, code gaps, and high-risk commercial clauses.</p>
             </div>
           </div>
         `;
       } else {
-        document.getElementById('drawer-heading').textContent = 'Cultural & Editorial Monograph';
+        document.getElementById('drawer-heading').textContent = '03 · Monograph, S Heuristic & Saint-Clairix';
         body.innerHTML = `
           <p class="text-sm font-light leading-relaxed text-[#F8F4EC]/85">
-            Selected essays on cross-cultural communication, public narrative, and visual portraiture—curated for the MIT Media Lab City Science application.
+            Philosophical and cultural monograph investigating human agency, spatial thresholds, and luminous perception—uniting the <strong class="text-[#E8CFA2]">S Heuristic</strong>, <strong class="text-[#C3E4DC]">Saint-Clairix</strong> light studies, portrait archive, and PDF excerpt.
           </p>
+
+          <div class="border border-[rgba(232,207,162,0.3)] bg-[#0C121D]/80 p-4 space-y-2">
+            <div class="font-mono text-[10px] tracking-[0.2em] uppercase text-[#E8CFA2]">S HEURISTIC · FORMAL SYNTHESIS</div>
+            <div class="font-mono text-sm text-[#F8F4EC] tracking-wide">
+              S = &alpha;&middot;I<sub>n</sub> + &beta;&middot;A<sub>s</sub> + &gamma;&middot;&Psi;<sub>t</sub>
+            </div>
+            <p class="text-xs text-[#F8F4EC]/75 leading-relaxed">
+              Coupling linguistic/informational structure (I<sub>n</sub>), spatial/embodied affordance (A<sub>s</sub>), and temporal-perceptual resonance (&Psi;<sub>t</sub>) weighted by (&alpha;, &beta;, &gamma;).
+            </p>
+          </div>
+
           <div class="space-y-3 border-t border-[rgba(248,244,236,0.16)] pt-4">
             <article class="border-b border-[rgba(248,244,236,0.14)] pb-3">
-              <div class="font-mono text-[10px] tracking-[0.18em] uppercase text-[#E8CFA2]">ESSAY 01</div>
-              <h3 class="font-serif text-xl text-[#F8F4EC]">Civic Narrative &amp; Spatial Legibility in Urban Life</h3>
-              <p class="mt-1 text-xs text-[#F8F4EC]/75">Examining how language framing and shared spatial thresholds shape everyday human agency.</p>
+              <div class="font-mono text-[10px] tracking-[0.18em] uppercase text-[#E8CFA2]">MONOGRAPH &amp; PHILOSOPHICAL ESSAY</div>
+              <h3 class="font-serif text-xl text-[#F8F4EC]">On Resident Carriers, Civic Thresholds &amp; Human Agency</h3>
+              <p class="mt-1 text-xs text-[#F8F4EC]/75">Examining how language, architecture, and computational systems shape shared urban meaning.</p>
             </article>
             <article class="pb-2">
-              <div class="font-mono text-[10px] tracking-[0.18em] uppercase text-[#C3E4DC]">ESSAY 02</div>
-              <h3 class="font-serif text-xl text-[#F8F4EC]">Craft, Clarity, and Cross-Border Cultural Translation</h3>
-              <p class="mt-1 text-xs text-[#F8F4EC]/75">Connecting analytical rigor with editorial poise across international contexts.</p>
+              <div class="font-mono text-[10px] tracking-[0.18em] uppercase text-[#CFC0EC]">SAINT-CLAIRIX · LUMINOUS ATMOSPHERE</div>
+              <h3 class="font-serif text-xl text-[#F8F4EC]">Saint-Clairix Light-Field &amp; Perceptual Poetics</h3>
+              <p class="mt-1 text-xs text-[#F8F4EC]/75">Exploring low-friction atmospheric luminance, caustics, and quiet editorial poise in human-centered spaces.</p>
             </article>
           </div>
+
           <div class="space-y-3 pt-2">
-            <div class="flex items-center justify-between">
-              <span class="font-mono text-[10px] tracking-[0.2em] uppercase text-[#E8CFA2]">PORTRAIT &amp; VISUAL PLATE</span>
-              <label class="border border-[rgba(248,244,236,0.3)] hover:border-[#E8CFA2] px-3 py-1 font-mono text-[10px] tracking-[0.16em] uppercase text-[#F8F4EC] cursor-pointer transition">
-                UPLOAD PORTRAIT
-                <input type="file" accept="image/*" class="hidden" onchange="previewPortraitFile(event)" />
-              </label>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="font-mono text-[10px] tracking-[0.2em] uppercase text-[#E8CFA2]">PORTRAIT ARCHIVE · LANDSCAPE</span>
+              <div class="flex items-center gap-2">
+                <a
+                  href="./Hongjing_Fang_Monograph_Excerpt.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="border border-[rgba(195,228,220,0.4)] hover:border-[#C3E4DC] px-3 py-1 font-mono text-[10px] tracking-[0.16em] uppercase text-[#C3E4DC] transition"
+                >
+                  OPEN PDF &nearr;
+                </a>
+                <label class="border border-[rgba(248,244,236,0.3)] hover:border-[#E8CFA2] px-3 py-1 font-mono text-[10px] tracking-[0.16em] uppercase text-[#F8F4EC] cursor-pointer transition">
+                  PREVIEW LOCAL
+                  <input type="file" accept="image/*" class="hidden" onchange="previewPortraitFile(event)" />
+                </label>
+              </div>
             </div>
             <div class="border border-[rgba(248,244,236,0.2)] bg-[#0C121D]/75 overflow-hidden">
               <img
                 id="portrait-preview-img"
-                src="https://placehold.co/800x500/161E2E/E8CFA2?text=KEJON.AI+%7C+PORTRAIT+ARCHIVE"
-                onerror="this.onerror=null;this.src='https://placehold.co/800x500/161E2E/E8CFA2?text=PORTRAIT+ARCHIVE';"
-                alt="Portrait archive preview"
+                src="./portrait-atmosphere.jpg"
+                onerror="this.onerror=null;this.src='https://placehold.co/800x500/161E2E/E8CFA2?text=PORTRAIT+ATMOSPHERE';"
+                alt="Hongjing Fang — Portrait Atmosphere"
                 class="w-full h-56 object-cover"
               />
             </div>
@@ -851,16 +875,16 @@
 
       output.innerHTML = `
         <div class="border-l-2 border-[#E8CFA2] pl-3.5 space-y-1">
-          <div class="font-mono text-[10px] tracking-[0.2em] uppercase text-[#E8CFA2]">FORM (驻形)</div>
-          <p class="text-xs text-[#F8F4EC]/85">Structured linguistic-spatial representation encoding "${text}" across ${tokens} semantic tokens.</p>
+          <div class="font-mono text-[10px] tracking-[0.2em] uppercase text-[#E8CFA2]">FORM (驻形) · SPATIAL &amp; LINGUISTIC CARRIER</div>
+          <p class="text-xs text-[#F8F4EC]/85">Encodes "${text}" across ${tokens} structural tokens into a resident carrier topology.</p>
         </div>
         <div class="border-l-2 border-[#CFC0EC] pl-3.5 space-y-1">
-          <div class="font-mono text-[10px] tracking-[0.2em] uppercase text-[#CFC0EC]">MEANING (载意)</div>
-          <p class="text-xs text-[#F8F4EC]/85">Aligns human intent, spatial affordances, and cross-lingual semantics within a shared conceptual model.</p>
+          <div class="font-mono text-[10px] tracking-[0.2em] uppercase text-[#CFC0EC]">MEANING (载意) · SEMANTIC COUPLING</div>
+          <p class="text-xs text-[#F8F4EC]/85">Aligns civic intent, spatial affordances, and cross-lingual semantics within a shared conceptual model.</p>
         </div>
-        <div class="border-l-2 border-[#F8F4EC] pl-3.5 space-y-1">
-          <div class="font-mono text-[10px] tracking-[0.2em] uppercase text-[#F8F4EC]">FUNCTION (履用)</div>
-          <p class="text-xs text-[#F8F4EC]/85">Supports City Science scenario exploration, multi-disciplinary prototyping, and system design review.</p>
+        <div class="border-l-2 border-[#C3E4DC] pl-3.5 space-y-1">
+          <div class="font-mono text-[10px] tracking-[0.2em] uppercase text-[#C3E4DC]">FUNCTION (履用) · CITY SCIENCE DEPLOYMENT</div>
+          <p class="text-xs text-[#F8F4EC]/85">Supports City Science scenario simulation, embodied spatial prototyping, and urban system design.</p>
         </div>
       `;
     }
