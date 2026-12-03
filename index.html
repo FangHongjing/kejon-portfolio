@@ -48,7 +48,7 @@
       padding: 0;
       width: 100%;
       min-height: 100%;
-      background: radial-gradient(circle at 65% 35%, #273854 0%, #131B2C 58%, #0A0E17 100%);
+      background: radial-gradient(circle at 68% 30%, #1A2436 0%, #0E1420 56%, #080C14 100%);
       color: var(--ink-ivory);
       font-family: 'Plus Jakarta Sans', sans-serif;
       overflow-x: hidden;
@@ -70,8 +70,8 @@
       z-index: 2;
       pointer-events: none;
       background:
-        radial-gradient(circle at 22% 40%, rgba(9, 13, 21, 0.36) 0%, rgba(9, 13, 21, 0.04) 60%, rgba(9, 13, 21, 0.24) 100%),
-        linear-gradient(180deg, rgba(9, 13, 21, 0.22) 0%, rgba(9, 13, 21, 0.02) 50%, rgba(9, 13, 21, 0.30) 100%);
+        radial-gradient(circle at 24% 38%, rgba(8, 12, 20, 0.56) 0%, rgba(8, 12, 20, 0.12) 58%, rgba(8, 12, 20, 0.42) 100%),
+        linear-gradient(180deg, rgba(8, 12, 20, 0.36) 0%, rgba(8, 12, 20, 0.08) 50%, rgba(8, 12, 20, 0.46) 100%);
     }
 
     .stage-grain {
@@ -241,7 +241,7 @@
           <span id="act-kicker">SPATIAL TOPOLOGY · PARKING-MOBILE CARRIER (PMC)</span>
         </div>
 
-        <h1 id="act-headline" class="font-serif text-5xl sm:text-6xl lg:text-7xl font-normal leading-[1.03] tracking-tight text-[#F8F4EC] drop-shadow-[0_2px_18px_rgba(0,0,0,0.35)]">
+        <h1 id="act-headline" class="font-serif text-5xl sm:text-6xl lg:text-7xl font-normal leading-[1.03] tracking-tight text-[#F8F4EC] drop-shadow-[0_2px_18px_rgba(0,0,0,0.45)]">
           Parking-Mobile<br />
           <span class="italic text-[#C3E4DC]">Carrier (PMC)</span>
         </h1>
@@ -311,34 +311,34 @@
           <label class="block space-y-1.5">
             <div class="flex justify-between tracking-[0.16em] uppercase">
               <span>SILK FLOW</span>
-              <span id="readout-flow" class="text-[#C3E4DC]">1.25</span>
+              <span id="readout-flow" class="text-[#C3E4DC]">1.10</span>
             </div>
-            <input id="ctrl-flow" type="range" min="0.4" max="2.2" step="0.05" value="1.25" class="inspector-range" oninput="syncInspector()" />
+            <input id="ctrl-flow" type="range" min="0.4" max="2.2" step="0.05" value="1.10" class="inspector-range" oninput="syncInspector()" />
           </label>
 
           <label class="block space-y-1.5">
             <div class="flex justify-between tracking-[0.16em] uppercase">
               <span>LUMINANCE</span>
-              <span id="readout-lum" class="text-[#F8F4EC]">1.35</span>
+              <span id="readout-lum" class="text-[#F8F4EC]">1.25</span>
             </div>
-            <input id="ctrl-lum" type="range" min="0.85" max="1.75" step="0.05" value="1.35" class="inspector-range" oninput="syncInspector()" />
+            <input id="ctrl-lum" type="range" min="0.85" max="1.75" step="0.05" value="1.25" class="inspector-range" oninput="syncInspector()" />
           </label>
 
           <label class="block space-y-1.5">
             <div class="flex justify-between tracking-[0.16em] uppercase">
               <span>CAUSTIC SHEEN</span>
-              <span id="readout-caustic" class="text-[#CFC0EC]">1.10</span>
+              <span id="readout-caustic" class="text-[#CFC0EC]">0.90</span>
             </div>
-            <input id="ctrl-caustic" type="range" min="0.2" max="1.5" step="0.05" value="1.10" class="inspector-range" oninput="syncInspector()" />
+            <input id="ctrl-caustic" type="range" min="0.2" max="1.5" step="0.05" value="0.90" class="inspector-range" oninput="syncInspector()" />
           </label>
         </div>
 
         <div class="pt-1 border-t border-[rgba(248,244,236,0.12)] flex items-center justify-between font-mono text-[9px] tracking-[0.18em] uppercase text-[#F8F4EC]/50">
           <span>PALETTE · SLATE / TEAL / LAVENDER</span>
           <span class="flex items-center gap-1.5">
-            <span class="inline-block w-2 h-2 rounded-full bg-[#6898C4]"></span>
-            <span class="inline-block w-2 h-2 rounded-full bg-[#3A987B]"></span>
-            <span class="inline-block w-2 h-2 rounded-full bg-[#D8C8F8]"></span>
+            <span class="inline-block w-2 h-2 rounded-full bg-[#3A6B88]"></span>
+            <span class="inline-block w-2 h-2 rounded-full bg-[#245E4A]"></span>
+            <span class="inline-block w-2 h-2 rounded-full bg-[#CFC0EC]"></span>
           </span>
         </div>
       </aside>
@@ -394,7 +394,7 @@
 
   <script>
     // =========================================================================
-    // 1. THREE-PILLAR CONTENT & COOL SLATE / TEAL / LAVENDER PALETTE
+    // 1. THREE-PILLAR CONTENT & FIG 2 COOL SLATE / TEAL / LAVENDER PALETTE
     // =========================================================================
     const ACTS = [
       {
@@ -405,10 +405,10 @@
         summary: 'Extending Prof. Xiaohui Zou’s Parking-Mobile Carrier (PMC) framework into spatial topology, embodied human agency, and meaning-synchronous systems across urban and media contexts.',
         cta: 'OPEN PMC & SPATIAL LAB',
         colors: {
-          cDeep: new THREE.Color('#142036'),
-          cChampagne: new THREE.Color('#9BB8DE'),
-          cIvory: new THREE.Color('#347C66'),
-          cCeladon: new THREE.Color('#DCD0F8'),
+          cDeep: new THREE.Color('#0B101A'),
+          cChampagne: new THREE.Color('#647F9E'),
+          cIvory: new THREE.Color('#1D4B42'),
+          cCeladon: new THREE.Color('#B5A5DA'),
         },
       },
       {
@@ -419,10 +419,10 @@
         summary: 'Deterministic industrial and compliance agent workflows for heavy-equipment export—unifying technical spec alignment, ASME and EU CE mapping, and overseas tender pre-audit.',
         cta: 'INSPECT EVOKA WORK AGENT',
         colors: {
-          cDeep: new THREE.Color('#122232'),
-          cChampagne: new THREE.Color('#92B4DC'),
-          cIvory: new THREE.Color('#2E755F'),
-          cCeladon: new THREE.Color('#D4C6F5'),
+          cDeep: new THREE.Color('#0A111A'),
+          cChampagne: new THREE.Color('#5C7898'),
+          cIvory: new THREE.Color('#19463E'),
+          cCeladon: new THREE.Color('#AE9ED4'),
         },
       },
       {
@@ -433,10 +433,10 @@
         summary: 'From instrumental rationality to meaning-synchronous civilization—anchored by S = (ΔEmotion · Contextual Depth) / Iteration Count, Saint-Clairix light studies, portrait archive, and monograph PDF.',
         cta: 'OPEN MONOGRAPH & S LAW',
         colors: {
-          cDeep: new THREE.Color('#191D34'),
-          cChampagne: new THREE.Color('#A6C2E6'),
-          cIvory: new THREE.Color('#3B8870'),
-          cCeladon: new THREE.Color('#E3D8FC'),
+          cDeep: new THREE.Color('#0E111E'),
+          cChampagne: new THREE.Color('#6D88A8'),
+          cIvory: new THREE.Color('#215248'),
+          cCeladon: new THREE.Color('#BFAFE4'),
         },
       },
     ];
@@ -449,8 +449,8 @@
     // 2. THREE.JS SILK-CAUSTIC & LIQUID-RIBBON SHADER
     // =========================================================================
     let scene, camera, renderer, ribbonMesh, ribbonMaterial;
-    let pointerGoal = new THREE.Vector2(0.28, 0.12);
-    let pointerCurr = new THREE.Vector2(0.28, 0.12);
+    let pointerGoal = new THREE.Vector2(0.18, 0.08);
+    let pointerCurr = new THREE.Vector2(0.18, 0.08);
     let dragOffset = new THREE.Vector2(0.0, 0.0);
     let isPointerDown = false;
     let prevPointer = { x: 0, y: 0 };
@@ -474,19 +474,19 @@
       varying vec3 vViewPos;
 
       float ribbonField(vec2 p, float t) {
-        float primary = sin(p.x * 1.75 + t * 0.72 + cos(p.y * 1.45 - t * 0.48) * 1.4);
-        float secondary = cos(p.y * 2.25 - t * 0.58 + sin(p.x * 1.85 + t * 0.44) * 1.3);
-        float ribbonFold = sin((p.x * 1.15 - p.y * 1.45) + t * 0.36) * 0.65;
-        vec2 delta = p - uPointer * 2.4;
+        float primary = sin(p.x * 1.95 + t * 0.70 + cos(p.y * 1.55 - t * 0.46));
+        float secondary = cos(p.y * 2.45 - t * 0.56 + sin(p.x * 1.95 + t * 0.42));
+        float ribbonFold = sin((p.x * 1.18 - p.y * 1.48) + t * 0.34) * 0.52;
+        vec2 delta = p - uPointer * 2.25;
         float dist = length(delta);
-        float causticWave = exp(-dist * 1.25) * sin(dist * 5.4 - t * 2.2) * 0.28;
-        return (primary * 0.45 + secondary * 0.35 + ribbonFold * 0.25) * 0.56 + causticWave;
+        float causticWave = exp(-dist * 1.50) * sin(dist * 6.2 - t * 2.2) * 0.18;
+        return (primary * 0.42 + secondary * 0.34 + ribbonFold * 0.24) * 0.44 + causticWave;
       }
 
       void main() {
         vUv = uv;
         vec3 pos = position;
-        pos.xy += uDrag * 0.75;
+        pos.xy += uDrag * 0.65;
 
         float h = 0.025;
         float z0 = ribbonField(pos.xy, uTime * uFlow);
@@ -495,7 +495,7 @@
 
         pos.z += z0;
         vElevation = z0;
-        vCrest = clamp(length(vec2(zx - z0, zy - z0)) / h * 0.62, 0.0, 1.0);
+        vCrest = clamp(length(vec2(zx - z0, zy - z0)) / h * 0.50, 0.0, 1.0);
 
         vec3 nLocal = normalize(vec3(-(zx - z0) / h, -(zy - z0) / h, 1.0));
         vNormalView = normalize(normalMatrix * nLocal);
@@ -526,31 +526,31 @@
         vec3 N = normalize(vNormalView);
         vec3 V = normalize(vViewPos);
 
-        vec3 keyLight = normalize(vec3(0.55, 0.68, 0.85));
+        vec3 keyLight = normalize(vec3(0.56, 0.64, 0.84));
         vec3 halfVec = normalize(keyLight + V);
 
         float diff = max(dot(N, keyLight), 0.0);
-        float shininess = uSilkMode == 1 ? 32.0 : (uSilkMode == 2 ? 16.0 : 22.0);
+        float shininess = uSilkMode == 1 ? 36.0 : (uSilkMode == 2 ? 18.0 : 26.0);
         float spec = pow(max(dot(N, halfVec), 0.0), shininess);
-        float edgeSheen = pow(1.0 - max(dot(N, V), 0.0), 1.8);
+        float edgeSheen = pow(1.0 - max(dot(N, V), 0.0), 2.2);
 
-        float ribbonMix = smoothstep(-0.42, 0.48, vElevation);
-        float foldHighlight = smoothstep(0.10, 0.68, vCrest + ribbonMix * 0.48);
+        float ribbonMix = smoothstep(-0.34, 0.42, vElevation);
+        float foldHighlight = smoothstep(0.18, 0.76, vCrest + ribbonMix * 0.36);
 
-        float fA = sin(vUv.x * 13.5 + vElevation * 6.5 + uTime * 0.85);
-        float fB = cos(vUv.y * 11.5 - vElevation * 5.2 - uTime * 0.68);
-        float causticFilament = pow(max(0.0, 1.0 - abs(fA * 0.55 + fB * 0.45)), 5.2) * uCaustic;
+        float fA = sin(vUv.x * 15.0 + vElevation * 6.8 + uTime * 0.82);
+        float fB = cos(vUv.y * 13.0 - vElevation * 5.4 - uTime * 0.65);
+        float causticFilament = pow(max(0.0, 1.0 - abs(fA * 0.55 + fB * 0.45)), 8.0) * uCaustic;
 
-        vec3 baseTone = mix(uDeep, uIvory, clamp(ribbonMix * 0.62 + edgeSheen * 0.25, 0.0, 0.82));
+        vec3 baseTone = mix(uDeep, uIvory, clamp(ribbonMix * 0.46 + edgeSheen * 0.18, 0.0, 0.65));
         vec3 coolSilk = mix(uChampagne, uCeladon, clamp(diff * 0.42 + foldHighlight * 0.58, 0.0, 1.0));
 
-        vec3 color = mix(baseTone, coolSilk, clamp(foldHighlight * 0.78 + ribbonMix * 0.22, 0.0, 0.92));
-        color += mix(uChampagne, uCeladon, 0.55) * spec * 0.48;
-        color += uCeladon * causticFilament * 0.48;
-        color += uChampagne * edgeSheen * 0.30;
+        vec3 color = mix(baseTone, coolSilk, foldHighlight * 0.62);
+        color += mix(uChampagne, uCeladon, 0.5) * spec * 0.34;
+        color += uCeladon * causticFilament * 0.28;
+        color += uChampagne * edgeSheen * 0.18;
 
-        color *= uLuminance;
-        color = clamp(color, vec3(0.10), vec3(0.99));
+        color *= (uLuminance * 0.82);
+        color = clamp(color, vec3(0.03), vec3(0.88));
 
         gl_FragColor = vec4(color, 1.0);
       }
@@ -569,17 +569,17 @@
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
       stage.appendChild(renderer.domElement);
 
-      const geometry = new THREE.PlaneGeometry(8.0, 5.6, 160, 120);
+      const geometry = new THREE.PlaneGeometry(7.8, 5.4, 160, 120);
       ribbonMaterial = new THREE.ShaderMaterial({
         vertexShader,
         fragmentShader,
         uniforms: {
           uTime: { value: 0 },
-          uFlow: { value: 1.25 },
-          uLuminance: { value: 1.35 },
-          uCaustic: { value: 1.10 },
+          uFlow: { value: 1.10 },
+          uLuminance: { value: 1.25 },
+          uCaustic: { value: 0.90 },
           uSilkMode: { value: 0 },
-          uPointer: { value: new THREE.Vector2(0.28, 0.12) },
+          uPointer: { value: new THREE.Vector2(0.18, 0.08) },
           uDrag: { value: new THREE.Vector2(0.0, 0.0) },
           uDeep: { value: activeColors.cDeep },
           uChampagne: { value: activeColors.cChampagne },
@@ -702,14 +702,14 @@
       const flowCtrl = document.getElementById('ctrl-flow');
       const causticCtrl = document.getElementById('ctrl-caustic');
       if (activeSilkModeIndex === 0) {
-        flowCtrl.value = '1.25';
-        causticCtrl.value = '1.10';
+        flowCtrl.value = '1.10';
+        causticCtrl.value = '0.90';
       } else if (activeSilkModeIndex === 1) {
-        flowCtrl.value = '1.50';
-        causticCtrl.value = '1.35';
+        flowCtrl.value = '1.40';
+        causticCtrl.value = '1.20';
       } else {
-        flowCtrl.value = '0.90';
-        causticCtrl.value = '0.85';
+        flowCtrl.value = '0.85';
+        causticCtrl.value = '0.65';
       }
       syncInspector();
     }
@@ -731,9 +731,9 @@
     }
 
     function resetInspector() {
-      document.getElementById('ctrl-flow').value = '1.25';
-      document.getElementById('ctrl-lum').value = '1.35';
-      document.getElementById('ctrl-caustic').value = '1.10';
+      document.getElementById('ctrl-flow').value = '1.10';
+      document.getElementById('ctrl-lum').value = '1.25';
+      document.getElementById('ctrl-caustic').value = '0.90';
       dragOffset.set(0, 0);
       syncInspector();
     }
