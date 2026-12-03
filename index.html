@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>kejon.ai — Kejon Intelligent Systems | Spatial Research &amp; City Science</title>
+  <title>kejon.ai — Hongjing Fang | Spatial Research, AI Systems &amp; Media</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -88,7 +88,7 @@
       width: 34px;
       height: 34px;
       border-radius: 999px;
-      border: 1px solid rgba(232, 207, 162, 0.65);
+      border: 1px solid rgba(195, 228, 220, 0.65);
       box-shadow: 0 0 24px rgba(195, 228, 220, 0.28);
       transform: translate(-50%, -50%);
       pointer-events: none;
@@ -127,10 +127,10 @@
       max-width: 680px;
       height: 100vh;
       z-index: 50;
-      background: rgba(14, 20, 32, 0.93);
+      background: rgba(14, 20, 32, 0.94);
       backdrop-filter: blur(26px);
       -webkit-backdrop-filter: blur(26px);
-      border-left: 1px solid rgba(232, 207, 162, 0.28);
+      border-left: 1px solid rgba(195, 228, 220, 0.28);
       transform: translateX(100%);
       transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
       overflow-y: auto;
@@ -155,7 +155,7 @@
       width: 12px;
       height: 12px;
       border-radius: 999px;
-      background: #E8CFA2;
+      background: #C3E4DC;
       border: 1px solid #F8F4EC;
       cursor: pointer;
     }
@@ -163,14 +163,14 @@
       width: 12px;
       height: 12px;
       border-radius: 999px;
-      background: #E8CFA2;
+      background: #C3E4DC;
       border: 1px solid #F8F4EC;
       cursor: pointer;
     }
   </style>
 </head>
 <body>
-  <!-- WebGL Luminous Three-Tone Silk-Caustic & Liquid-Ribbon Stage -->
+  <!-- WebGL Luminous Silk-Caustic & Liquid-Ribbon Stage -->
   <div id="silk-stage" aria-hidden="true"></div>
   <div class="stage-vignette"></div>
   <div class="stage-grain"></div>
@@ -182,15 +182,15 @@
     <div class="space-y-4">
       <header class="interactive-el flex flex-wrap items-center justify-between gap-4 border-b border-[rgba(248,244,236,0.18)] pb-3.5">
         <div class="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-[11px] tracking-[0.2em] uppercase">
-          <button type="button" onclick="switchAct(0)" class="text-[#F8F4EC] font-medium hover:text-[#E8CFA2] transition">
+          <button type="button" onclick="switchAct(0)" class="text-[#F8F4EC] font-medium hover:text-[#C3E4DC] transition">
             KEJON.AI
           </button>
-          <span class="text-[#F8F4EC]/55">HONGJING FANG · CITY SCIENCE 2.0</span>
+          <span class="text-[#F8F4EC]/55">HONGJINGFANG</span>
         </div>
 
         <nav aria-label="Portfolio Pillars" class="flex items-center gap-6 sm:gap-8 font-mono text-[11px] tracking-[0.16em]">
-          <button type="button" id="nav-act-0" onclick="switchAct(0)" class="text-[#F8F4EC] border-b border-[#E8CFA2] pb-1 transition">
-            01 Carrier
+          <button type="button" id="nav-act-0" onclick="switchAct(0)" class="text-[#F8F4EC] border-b border-[#C3E4DC] pb-1 transition">
+            01 PMC Carrier
           </button>
           <button type="button" id="nav-act-1" onclick="switchAct(1)" class="text-[#F8F4EC]/65 hover:text-[#F8F4EC] pb-1 transition">
             02 Evoka Work
@@ -206,16 +206,16 @@
           type="button"
           id="btn-silk-mode"
           onclick="cycleSilkMode()"
-          class="border border-[rgba(248,244,236,0.26)] bg-[#111724]/80 hover:border-[#E8CFA2] px-3.5 py-2 font-mono text-[10px] tracking-[0.2em] uppercase text-[#F8F4EC] transition"
+          class="border border-[rgba(248,244,236,0.26)] bg-[#111724]/80 hover:border-[#C3E4DC] px-3.5 py-2 font-mono text-[10px] tracking-[0.2em] uppercase text-[#F8F4EC] transition"
         >
-          VIEW: <span id="silk-mode-label" class="text-[#E8CFA2]">SILK RIBBON</span>
+          VIEW: <span id="silk-mode-label" class="text-[#C3E4DC]">SILK RIBBON</span>
         </button>
 
         <button
           type="button"
           id="btn-spatial-lab"
           onclick="openLabDrawer()"
-          class="border border-[#F8F4EC] bg-[#F8F4EC] hover:bg-[#E8CFA2] hover:border-[#E8CFA2] px-4 py-2 font-mono text-[10px] tracking-[0.2em] uppercase font-medium text-[#0B0F18] transition"
+          class="border border-[#F8F4EC] bg-[#F8F4EC] hover:bg-[#C3E4DC] hover:border-[#C3E4DC] px-4 py-2 font-mono text-[10px] tracking-[0.2em] uppercase font-medium text-[#0B0F18] transition"
         >
           SPATIAL LAB
         </button>
@@ -224,7 +224,7 @@
           href="./Hongjing_Fang_Monograph_Excerpt.pdf"
           target="_blank"
           rel="noopener noreferrer"
-          class="border border-[rgba(248,244,236,0.26)] bg-[#111724]/80 hover:border-[#C3E4DC] px-3.5 py-2 font-mono text-[10px] tracking-[0.2em] uppercase text-[#C3E4DC] transition"
+          class="border border-[rgba(248,244,236,0.26)] bg-[#111724]/80 hover:border-[#CFC0EC] px-3.5 py-2 font-mono text-[10px] tracking-[0.2em] uppercase text-[#CFC0EC] transition"
         >
           MONOGRAPH PDF &nearr;
         </a>
@@ -233,36 +233,36 @@
 
     <!-- Center-Left Editorial Hero + Right-Docked Light-Field Parameter Inspector -->
     <main class="my-auto py-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
-      <!-- Left 8 Columns: Act Editorial Copy & Three-Pillar Summary Strip -->
+      <!-- Left 8 Columns: Concise Act Editorial Copy & Three-Pillar Summary Strip -->
       <div id="act-hero" class="act-fade lg:col-span-8 max-w-3xl space-y-5">
-        <div class="flex flex-wrap items-center gap-3 font-mono text-[11px] tracking-[0.22em] uppercase text-[#E8CFA2]">
+        <div class="flex flex-wrap items-center gap-3 font-mono text-[11px] tracking-[0.22em] uppercase text-[#C3E4DC]">
           <span id="act-index">01 / 03</span>
-          <span class="h-px w-8 bg-[#E8CFA2]/60"></span>
-          <span id="act-kicker">SPATIAL TOPOLOGY · RESIDENT-FORM CARRIER</span>
+          <span class="h-px w-8 bg-[#C3E4DC]/60"></span>
+          <span id="act-kicker">SPATIAL TOPOLOGY · PARKING-MOBILE CARRIER (PMC)</span>
         </div>
 
         <h1 id="act-headline" class="font-serif text-5xl sm:text-6xl lg:text-7xl font-normal leading-[1.03] tracking-tight text-[#F8F4EC] drop-shadow-[0_2px_18px_rgba(0,0,0,0.35)]">
-          Resident-Form<br />
-          <span class="italic text-[#E8CFA2]">Carrier</span>
+          Parking-Mobile<br />
+          <span class="italic text-[#C3E4DC]">Carrier (PMC)</span>
         </h1>
 
         <p id="act-summary" class="max-w-2xl text-sm sm:text-base font-light leading-relaxed text-[#F8F4EC]/85">
-          Translating Prof. Xiaohui Zou’s (邹晓辉) Resident-Form Carrier framework into spatial topology and embodied urban carriers—coupling linguistic form (驻形), semantic meaning (载意), and operational function (履用) for City Science.
+          Extending Prof. Xiaohui Zou’s Parking-Mobile Carrier (PMC) framework into spatial topology, embodied human agency, and meaning-synchronous systems across urban and media contexts.
         </p>
 
         <!-- Three-Column Index Strip -->
         <div class="interactive-el grid grid-cols-1 sm:grid-cols-3 gap-5 border-t border-b border-[rgba(248,244,236,0.18)] py-4 mt-4">
           <button type="button" onclick="openLabDrawer('carrier')" class="text-left group">
-            <div class="font-mono text-[10px] tracking-[0.2em] uppercase text-[#E8CFA2]">
-              01 · RESIDENT-FORM CARRIER
+            <div class="font-mono text-[10px] tracking-[0.2em] uppercase text-[#C3E4DC]">
+              01 · PMC &amp; SPATIAL EXTENSION
             </div>
             <div class="mt-1 text-xs text-[#F8F4EC]/80 group-hover:text-[#F8F4EC] transition">
-              Spatial Topology &amp; Carrier Modeling
+              Research Note, Topology &amp; Agency
             </div>
           </button>
 
           <button type="button" onclick="openLabDrawer('evoka')" class="text-left group">
-            <div class="font-mono text-[10px] tracking-[0.2em] uppercase text-[#C3E4DC]">
+            <div class="font-mono text-[10px] tracking-[0.2em] uppercase text-[#CFC0EC]">
               02 · EVOKA WORK AGENTS
             </div>
             <div class="mt-1 text-xs text-[#F8F4EC]/80 group-hover:text-[#F8F4EC] transition">
@@ -275,7 +275,7 @@
               03 · MONOGRAPH &amp; SAINT-CLAIRIX
             </div>
             <div class="mt-1 text-xs text-[#F8F4EC]/80 group-hover:text-[#F8F4EC] transition">
-              S Heuristic, Essays, Portrait &amp; PDF
+              S Law, Berggruen Essay, Portrait &amp; PDF
             </div>
           </button>
         </div>
@@ -286,9 +286,9 @@
             type="button"
             id="act-cta"
             onclick="openLabDrawer()"
-            class="inline-flex items-center gap-2.5 border-b border-[#E8CFA2] pb-1.5 font-mono text-[11px] tracking-[0.2em] uppercase text-[#F8F4EC] hover:text-[#E8CFA2] transition"
+            class="inline-flex items-center gap-2.5 border-b border-[#C3E4DC] pb-1.5 font-mono text-[11px] tracking-[0.2em] uppercase text-[#F8F4EC] hover:text-[#C3E4DC] transition"
           >
-            <span id="act-cta-text">OPEN CARRIER &amp; SPATIAL LAB</span>
+            <span id="act-cta-text">OPEN PMC &amp; SPATIAL LAB</span>
             <span aria-hidden="true">&rarr;</span>
           </button>
 
@@ -302,7 +302,7 @@
       <aside aria-label="Light-Field Parameter Inspector" class="interactive-el lg:col-span-4 w-full max-w-sm lg:ml-auto border border-[rgba(248,244,236,0.2)] bg-[#111724]/82 backdrop-blur-md p-5 space-y-4">
         <div class="flex items-center justify-between border-b border-[rgba(248,244,236,0.14)] pb-2.5 font-mono text-[10px] tracking-[0.2em] uppercase">
           <span class="text-[#F8F4EC]/85">LIGHT-FIELD INSPECTOR</span>
-          <button type="button" onclick="resetInspector()" class="text-[#E8CFA2] hover:text-[#F8F4EC] transition">
+          <button type="button" onclick="resetInspector()" class="text-[#C3E4DC] hover:text-[#F8F4EC] transition">
             RESET
           </button>
         </div>
@@ -311,7 +311,7 @@
           <label class="block space-y-1.5">
             <div class="flex justify-between tracking-[0.16em] uppercase">
               <span>SILK FLOW</span>
-              <span id="readout-flow" class="text-[#E8CFA2]">1.10</span>
+              <span id="readout-flow" class="text-[#C3E4DC]">1.10</span>
             </div>
             <input id="ctrl-flow" type="range" min="0.4" max="2.2" step="0.05" value="1.10" class="inspector-range" oninput="syncInspector()" />
           </label>
@@ -327,16 +327,16 @@
           <label class="block space-y-1.5">
             <div class="flex justify-between tracking-[0.16em] uppercase">
               <span>CAUSTIC SHEEN</span>
-              <span id="readout-caustic" class="text-[#C3E4DC]">0.88</span>
+              <span id="readout-caustic" class="text-[#CFC0EC]">0.88</span>
             </div>
             <input id="ctrl-caustic" type="range" min="0.2" max="1.5" step="0.05" value="0.88" class="inspector-range" oninput="syncInspector()" />
           </label>
         </div>
 
         <div class="pt-1 border-t border-[rgba(248,244,236,0.12)] flex items-center justify-between font-mono text-[9px] tracking-[0.18em] uppercase text-[#F8F4EC]/50">
-          <span>PALETTE · 3-TONE LUMINOUS</span>
+          <span>PALETTE · SLATE / TEAL / LAVENDER</span>
           <span class="flex items-center gap-1.5">
-            <span class="inline-block w-2 h-2 rounded-full bg-[#E8CFA2]"></span>
+            <span class="inline-block w-2 h-2 rounded-full bg-[#3A6B88]"></span>
             <span class="inline-block w-2 h-2 rounded-full bg-[#245E4A]"></span>
             <span class="inline-block w-2 h-2 rounded-full bg-[#CFC0EC]"></span>
           </span>
@@ -346,30 +346,30 @@
 
     <!-- Bottom Status Bar -->
     <footer class="flex flex-wrap items-center justify-between gap-4 border-t border-[rgba(248,244,236,0.12)] pt-3 font-mono text-[10px] tracking-[0.2em] uppercase text-[#F8F4EC]/55">
-      <span>KEJON INTELLIGENT SYSTEMS · KEJON.AI</span>
-      <span>MIT MEDIA LAB · CITY SCIENCE 2.0 · HONGJING FANG</span>
+      <span>KEJON.AI · HONGJINGFANG</span>
+      <span>SPATIAL RESEARCH · AI SYSTEMS · MEDIA &amp; COMMUNICATION</span>
     </footer>
   </div>
 
   <!-- Drawer Backdrop -->
   <div id="drawer-scrim" onclick="closeLabDrawer()" class="fixed inset-0 z-40 bg-[#080B12]/55 opacity-0 pointer-events-none transition-opacity duration-300"></div>
 
-  <!-- Slide-Over Spatial Lab Drawer -->
+  <!-- Slide-Over Spatial Lab Drawer (Hosts Detailed Essays & Interactive Prototypes) -->
   <aside id="lab-drawer" aria-hidden="true">
     <div class="p-6 sm:p-9 space-y-7">
       <div class="flex items-start justify-between gap-4 border-b border-[rgba(248,244,236,0.18)] pb-4">
         <div>
-          <div class="font-mono text-[10px] tracking-[0.22em] uppercase text-[#E8CFA2]">
-            KEJON SPATIAL LAB · CITY SCIENCE 2.0
+          <div class="font-mono text-[10px] tracking-[0.22em] uppercase text-[#C3E4DC]">
+            KEJON SPATIAL LAB · RESEARCH &amp; PROTOTYPES
           </div>
           <h2 id="drawer-heading" class="mt-1 font-serif text-3xl text-[#F8F4EC]">
-            Resident-Form Carrier
+            Parking-Mobile Carrier (PMC)
           </h2>
         </div>
         <button
           type="button"
           onclick="closeLabDrawer()"
-          class="border border-[rgba(248,244,236,0.28)] px-3 py-1.5 font-mono text-[10px] tracking-[0.18em] uppercase text-[#F8F4EC] hover:border-[#E8CFA2] hover:text-[#E8CFA2] transition"
+          class="border border-[rgba(248,244,236,0.28)] px-3 py-1.5 font-mono text-[10px] tracking-[0.18em] uppercase text-[#F8F4EC] hover:border-[#C3E4DC] hover:text-[#C3E4DC] transition"
         >
           CLOSE
         </button>
@@ -377,13 +377,13 @@
 
       <!-- Pillar Switcher Tabs -->
       <div class="flex flex-wrap gap-2">
-        <button type="button" id="drawer-tab-carrier" onclick="selectDrawerTab('carrier')" class="border border-[#E8CFA2] bg-[#E8CFA2] text-[#0B0F18] px-3.5 py-1.5 font-mono text-[10px] tracking-[0.18em] uppercase font-medium transition">
-          01 · Resident-Form Carrier
+        <button type="button" id="drawer-tab-carrier" onclick="selectDrawerTab('carrier')" class="border border-[#C3E4DC] bg-[#C3E4DC] text-[#0B0F18] px-3.5 py-1.5 font-mono text-[10px] tracking-[0.18em] uppercase font-medium transition">
+          01 · PMC Carrier
         </button>
-        <button type="button" id="drawer-tab-evoka" onclick="selectDrawerTab('evoka')" class="border border-[rgba(248,244,236,0.22)] text-[#F8F4EC]/80 hover:border-[#E8CFA2] px-3.5 py-1.5 font-mono text-[10px] tracking-[0.18em] uppercase transition">
+        <button type="button" id="drawer-tab-evoka" onclick="selectDrawerTab('evoka')" class="border border-[rgba(248,244,236,0.22)] text-[#F8F4EC]/80 hover:border-[#C3E4DC] px-3.5 py-1.5 font-mono text-[10px] tracking-[0.18em] uppercase transition">
           02 · Evoka Work
         </button>
-        <button type="button" id="drawer-tab-monograph" onclick="selectDrawerTab('monograph')" class="border border-[rgba(248,244,236,0.22)] text-[#F8F4EC]/80 hover:border-[#E8CFA2] px-3.5 py-1.5 font-mono text-[10px] tracking-[0.18em] uppercase transition">
+        <button type="button" id="drawer-tab-monograph" onclick="selectDrawerTab('monograph')" class="border border-[rgba(248,244,236,0.22)] text-[#F8F4EC]/80 hover:border-[#C3E4DC] px-3.5 py-1.5 font-mono text-[10px] tracking-[0.18em] uppercase transition">
           03 · Monograph &amp; Saint-Clairix
         </button>
       </div>
@@ -394,19 +394,19 @@
 
   <script>
     // =========================================================================
-    // 1. THREE-PILLAR 2.0 CONTENT & THREE-TONE LUMINOUS PALETTE
+    // 1. THREE-PILLAR CONTENT & COOL SLATE / TEAL / LAVENDER PALETTE
     // =========================================================================
     const ACTS = [
       {
         index: '01 / 03',
         tab: 'carrier',
-        kicker: 'SPATIAL TOPOLOGY · RESIDENT-FORM CARRIER',
-        headlineHTML: 'Resident-Form<br /><span class="italic text-[#E8CFA2]">Carrier</span>',
-        summary: 'Translating Prof. Xiaohui Zou’s (邹晓辉) Resident-Form Carrier framework into spatial topology and embodied urban carriers—coupling linguistic form (驻形), semantic meaning (载意), and operational function (履用) for City Science.',
-        cta: 'OPEN CARRIER & SPATIAL LAB',
+        kicker: 'SPATIAL TOPOLOGY · PARKING-MOBILE CARRIER (PMC)',
+        headlineHTML: 'Parking-Mobile<br /><span class="italic text-[#C3E4DC]">Carrier (PMC)</span>',
+        summary: 'Extending Prof. Xiaohui Zou’s Parking-Mobile Carrier (PMC) framework into spatial topology, embodied human agency, and meaning-synchronous systems across urban and media contexts.',
+        cta: 'OPEN PMC & SPATIAL LAB',
         colors: {
           cDeep: new THREE.Color('#0E1522'),
-          cChampagne: new THREE.Color('#E8CFA2'),
+          cChampagne: new THREE.Color('#8BAAD0'),
           cIvory: new THREE.Color('#245E4A'),
           cCeladon: new THREE.Color('#CFC0EC'),
         },
@@ -416,11 +416,11 @@
         tab: 'evoka',
         kicker: 'INDUSTRIAL & COMPLIANCE AGENT · EVOKA WORK',
         headlineHTML: 'Evoka Work<br /><span class="italic text-[#CFC0EC]">Compliance Agent</span>',
-        summary: 'Deterministic industrial AI workflows for heavy-equipment export—unifying technical specification alignment, ASME & EU CE regulatory mapping, and overseas tender pre-audit.',
+        summary: 'Deterministic industrial and compliance agent workflows for heavy-equipment export—unifying technical spec alignment, ASME and EU CE mapping, and overseas tender pre-audit.',
         cta: 'INSPECT EVOKA WORK AGENT',
         colors: {
           cDeep: new THREE.Color('#0D1620'),
-          cChampagne: new THREE.Color('#DFC699'),
+          cChampagne: new THREE.Color('#7FA2C8'),
           cIvory: new THREE.Color('#1E5643'),
           cCeladon: new THREE.Color('#C7B7E8'),
         },
@@ -428,13 +428,13 @@
       {
         index: '03 / 03',
         tab: 'monograph',
-        kicker: 'PHILOSOPHICAL MONOGRAPH · S HEURISTIC & SAINT-CLAIRIX',
-        headlineHTML: 'Monograph &amp;<br /><span class="italic text-[#E8CFA2]">Saint-Clairix</span>',
-        summary: 'Philosophical essays, the S heuristic (S = α·I_n + β·A_s + γ·Ψ_t), Saint-Clairix light-field studies, portrait archive, and full monograph excerpt.',
-        cta: 'OPEN MONOGRAPH & SAINT-CLAIRIX',
+        kicker: 'BERGGRUEN ESSAY · S = (ΔEmotion · Contextual Depth) / Iteration Count',
+        headlineHTML: 'Meaning-Synchronous<br /><span class="italic text-[#CFC0EC]">Civilization</span>',
+        summary: 'From instrumental rationality to meaning-synchronous civilization—anchored by S = (ΔEmotion · Contextual Depth) / Iteration Count, Saint-Clairix light studies, portrait archive, and monograph PDF.',
+        cta: 'OPEN MONOGRAPH & S LAW',
         colors: {
           cDeep: new THREE.Color('#121422'),
-          cChampagne: new THREE.Color('#ECD4A8'),
+          cChampagne: new THREE.Color('#97B4D8'),
           cIvory: new THREE.Color('#296852'),
           cCeladon: new THREE.Color('#D5C7F0'),
         },
@@ -446,7 +446,7 @@
     let activeSilkModeIndex = 0;
 
     // =========================================================================
-    // 2. THREE.JS THREE-TONE LUMINOUS SILK-CAUSTIC & LIQUID-RIBBON SHADER
+    // 2. THREE.JS SILK-CAUSTIC & LIQUID-RIBBON SHADER
     // =========================================================================
     let scene, camera, renderer, ribbonMesh, ribbonMaterial;
     let pointerGoal = new THREE.Vector2(0.18, 0.08);
@@ -542,9 +542,9 @@
         float causticFilament = pow(max(0.0, 1.0 - abs(fA * 0.55 + fB * 0.45)), 8.5) * uCaustic;
 
         vec3 baseTone = mix(uDeep, uIvory, clamp(ribbonMix * 0.52 + edgeSheen * 0.22, 0.0, 0.75));
-        vec3 warmSilk = mix(uChampagne, uCeladon, clamp(diff * 0.45 + foldHighlight * 0.55, 0.0, 1.0));
+        vec3 coolSilk = mix(uChampagne, uCeladon, clamp(diff * 0.45 + foldHighlight * 0.55, 0.0, 1.0));
 
-        vec3 color = mix(baseTone, warmSilk, foldHighlight * 0.72);
+        vec3 color = mix(baseTone, coolSilk, foldHighlight * 0.72);
         color += mix(uChampagne, uCeladon, 0.5) * spec * 0.42;
         color += uCeladon * causticFilament * 0.38;
         color += uChampagne * edgeSheen * 0.24;
@@ -599,8 +599,7 @@
         pointerGoal.set(nx, ny);
 
         if (ring) {
-          ring.style.left = `${e.clientX}px`;
-          ring.style.top = `${e.clientY}px`;
+          ring.style.left = `${e.clientX}px`; ring.style.top = `${e.clientY}px`;
         }
 
         if (isPointerDown) {
@@ -620,7 +619,7 @@
         if (ring) {
           ring.style.width = '48px';
           ring.style.height = '48px';
-          ring.style.borderColor = 'rgba(195, 228, 220, 0.85)';
+          ring.style.borderColor = 'rgba(207, 192, 236, 0.88)';
         }
       });
 
@@ -629,7 +628,7 @@
         if (ring) {
           ring.style.width = '34px';
           ring.style.height = '34px';
-          ring.style.borderColor = 'rgba(232, 207, 162, 0.65)';
+          ring.style.borderColor = 'rgba(195, 228, 220, 0.65)';
         }
       });
 
@@ -667,7 +666,7 @@
     }
 
     // =========================================================================
-    // 3. ACT SWITCHING, INSPECTOR & SPATIAL LAB DRAWER (2.0 MODULES 01-03)
+    // 3. ACT SWITCHING, INSPECTOR & SPATIAL LAB DRAWER
     // =========================================================================
     function switchAct(idx) {
       activeActIndex = idx;
@@ -675,241 +674,22 @@
       const hero = document.getElementById('act-hero');
 
       for (let i = 0; i < 3; i++) {
-        const nav = document.getElementById(`nav-act-${i}`);
-        if (!nav) continue;
-        nav.className = i === idx
-          ? 'text-[#F8F4EC] border-b border-[#E8CFA2] pb-1 transition'
-          : 'text-[#F8F4EC]/65 hover:text-[#F8F4EC] pb-1 transition';
-      }
-
-      if (hero) {
-        hero.classList.add('act-fade-out');
-        setTimeout(() => {
-          document.getElementById('act-index').textContent = act.index;
-          document.getElementById('act-kicker').textContent = act.kicker;
-          document.getElementById('act-headline').innerHTML = act.headlineHTML;
-          document.getElementById('act-summary').textContent = act.summary;
-          document.getElementById('act-cta-text').textContent = act.cta;
-          hero.classList.remove('act-fade-out');
-        }, 180);
-      }
-    }
-
-    function cycleSilkMode() {
-      activeSilkModeIndex = (activeSilkModeIndex + 1) % SILK_MODES.length;
-      document.getElementById('silk-mode-label').textContent = SILK_MODES[activeSilkModeIndex];
-
-      const flowCtrl = document.getElementById('ctrl-flow');
-      const causticCtrl = document.getElementById('ctrl-caustic');
-      if (activeSilkModeIndex === 0) {
-        flowCtrl.value = '1.10';
-        causticCtrl.value = '0.88';
-      } else if (activeSilkModeIndex === 1) {
-        flowCtrl.value = '1.45';
-        causticCtrl.value = '1.25';
-      } else {
-        flowCtrl.value = '0.80';
-        causticCtrl.value = '0.60';
-      }
-      syncInspector();
-    }
-
-    function syncInspector() {
-      const flow = parseFloat(document.getElementById('ctrl-flow').value);
-      const lum = parseFloat(document.getElementById('ctrl-lum').value);
-      const caustic = parseFloat(document.getElementById('ctrl-caustic').value);
-
-      document.getElementById('readout-flow').textContent = flow.toFixed(2);
-      document.getElementById('readout-lum').textContent = lum.toFixed(2);
-      document.getElementById('readout-caustic').textContent = caustic.toFixed(2);
-
-      if (ribbonMaterial) {
-        ribbonMaterial.uniforms.uFlow.value = flow;
-        ribbonMaterial.uniforms.uLuminance.value = lum;
-        ribbonMaterial.uniforms.uCaustic.value = caustic;
-      }
-    }
-
-    function resetInspector() {
-      document.getElementById('ctrl-flow').value = '1.10';
-      document.getElementById('ctrl-lum').value = '1.25';
-      document.getElementById('ctrl-caustic').value = '0.88';
-      dragOffset.set(0, 0);
-      syncInspector();
-    }
-
-    function openLabDrawer(tabKey) {
-      const targetTab = tabKey || ACTS[activeActIndex].tab;
-      selectDrawerTab(targetTab);
-      document.getElementById('lab-drawer').classList.add('open');
-      document.getElementById('lab-drawer').setAttribute('aria-hidden', 'false');
-      const scrim = document.getElementById('drawer-scrim');
-      scrim.classList.remove('opacity-0', 'pointer-events-none');
-      scrim.classList.add('opacity-100');
-    }
-
-    function closeLabDrawer() {
-      document.getElementById('lab-drawer').classList.remove('open');
-      document.getElementById('lab-drawer').setAttribute('aria-hidden', 'true');
-      const scrim = document.getElementById('drawer-scrim');
-      scrim.classList.add('opacity-0', 'pointer-events-none');
-      scrim.classList.remove('opacity-100');
-    }
-
-    function selectDrawerTab(tabKey) {
-      ['carrier', 'evoka', 'monograph'].forEach((k) => {
-        const btn = document.getElementById(`drawer-tab-${k}`);
+        const nav = document.getElementById(`nav-act-${i}`); if (!nav) continue; nav.className = i === idx ? 'text-[#F8F4EC] border-b border-[#C3E4DC] pb-1 transition' : 'text-[#F8F4EC]/65 hover:text-[#F8F4EC] pb-1 transition'; }  if (hero) { hero.classList.add('act-fade-out'); setTimeout(() => { document.getElementById('act-index').textContent = act.index; document.getElementById('act-kicker').textContent = act.kicker; document.getElementById('act-headline').innerHTML = act.headlineHTML; document.getElementById('act-summary').textContent = act.summary; document.getElementById('act-cta-text').textContent = act.cta; hero.classList.remove('act-fade-out'); }, 180); } }  function cycleSilkMode() { activeSilkModeIndex = (activeSilkModeIndex + 1) \% SILK_MODES.length; document.getElementById('silk-mode-label').textContent = SILK_MODES[activeSilkModeIndex];  const flowCtrl = document.getElementById('ctrl-flow'); const causticCtrl = document.getElementById('ctrl-caustic'); if (activeSilkModeIndex === 0) { flowCtrl.value = '1.10'; causticCtrl.value = '0.88'; } else if (activeSilkModeIndex === 1) { flowCtrl.value = '1.45'; causticCtrl.value = '1.25'; } else { flowCtrl.value = '0.80'; causticCtrl.value = '0.60'; } syncInspector(); }  function syncInspector() { const flow = parseFloat(document.getElementById('ctrl-flow').value); const lum = parseFloat(document.getElementById('ctrl-lum').value); const caustic = parseFloat(document.getElementById('ctrl-caustic').value);  document.getElementById('readout-flow').textContent = flow.toFixed(2); document.getElementById('readout-lum').textContent = lum.toFixed(2); document.getElementById('readout-caustic').textContent = caustic.toFixed(2);  if (ribbonMaterial) { ribbonMaterial.uniforms.uFlow.value = flow; ribbonMaterial.uniforms.uLuminance.value = lum; ribbonMaterial.uniforms.uCaustic.value = caustic; } }  function resetInspector() { document.getElementById('ctrl-flow').value = '1.10'; document.getElementById('ctrl-lum').value = '1.25'; document.getElementById('ctrl-caustic').value = '0.88'; dragOffset.set(0, 0); syncInspector(); }  function openLabDrawer(tabKey) { const targetTab = tabKey \vert{}\vert{} ACTS[activeActIndex].tab; selectDrawerTab(targetTab); document.getElementById('lab-drawer').classList.add('open'); document.getElementById('lab-drawer').setAttribute('aria-hidden', 'false'); const scrim = document.getElementById('drawer-scrim'); scrim.classList.remove('opacity-0', 'pointer-events-none'); scrim.classList.add('opacity-100'); }  function closeLabDrawer() { document.getElementById('lab-drawer').classList.remove('open'); document.getElementById('lab-drawer').setAttribute('aria-hidden', 'true'); const scrim = document.getElementById('drawer-scrim'); scrim.classList.add('opacity-0', 'pointer-events-none'); scrim.classList.remove('opacity-100'); }  function selectDrawerTab(tabKey) { ['carrier', 'evoka', 'monograph'].forEach((k) => { const btn = document.getElementById(`drawer-tab-${k}`);
         if (!btn) return;
         btn.className = k === tabKey
-          ? 'border border-[#E8CFA2] bg-[#E8CFA2] text-[#0B0F18] px-3.5 py-1.5 font-mono text-[10px] tracking-[0.18em] uppercase font-medium transition'
-          : 'border border-[rgba(248,244,236,0.22)] text-[#F8F4EC]/80 hover:border-[#E8CFA2] px-3.5 py-1.5 font-mono text-[10px] tracking-[0.18em] uppercase transition';
+          ? 'border border-[#C3E4DC] bg-[#C3E4DC] text-[#0B0F18] px-3.5 py-1.5 font-mono text-[10px] tracking-[0.18em] uppercase font-medium transition'
+          : 'border border-[rgba(248,244,236,0.22)] text-[#F8F4EC]/80 hover:border-[#C3E4DC] px-3.5 py-1.5 font-mono text-[10px] tracking-[0.18em] uppercase transition';
       });
 
       const body = document.getElementById('drawer-body');
       if (!body) return;
 
       if (tabKey === 'carrier') {
-        document.getElementById('drawer-heading').textContent = '01 · Resident-Form Carrier (Spatial Topology)';
+        document.getElementById('drawer-heading').textContent = '01 · Parking-Mobile Carrier (PMC) & Extension';
         body.innerHTML = `
-          <p class="text-sm font-light leading-relaxed text-[#F8F4EC]/85">
-            Grounded in Prof. Xiaohui Zou’s (邹晓辉) Resident-Form Carrier manuscripts, this module models spatial topology and embodied carriers—mapping <strong class="text-[#E8CFA2]">Form (驻形)</strong>, <strong class="text-[#C3E4DC]">Meaning (载意)</strong>, and <strong class="text-[#F8F4EC]">Function (履用)</strong> across urban and linguistic fields.
-          </p>
-          <div class="space-y-2.5">
-            <label for="carrier-input" class="block font-mono text-[10px] tracking-[0.2em] uppercase text-[#E8CFA2]">
-              Spatial Topology &amp; Carrier Scenario Input
-            </label>
-            <textarea id="carrier-input" rows="3" oninput="runCarrierMapping()" class="w-full border border-[rgba(248,244,236,0.24)] bg-[#0C121D]/85 p-3 text-sm text-[#F8F4EC] focus:border-[#E8CFA2] focus:outline-none">Shared low-carbon thermal micro-hub coupled with walkable civic street topology.</textarea>
-          </div>
-          <div id="carrier-output" class="space-y-3 border-t border-[rgba(248,244,236,0.16)] pt-4"></div>
-        `;
-        runCarrierMapping();
-      } else if (tabKey === 'evoka') {
-        document.getElementById('drawer-heading').textContent = '02 · Evoka Work (Industrial & Compliance Agent)';
-        body.innerHTML = `
-          <p class="text-sm font-light leading-relaxed text-[#F8F4EC]/85">
-            Deterministic industrial &amp; compliance agent workflows for heavy-equipment export—transforming public equipment catalogs and buyer RFQs into structured engineering &amp; regulatory deliverables.
-          </p>
-          <div class="space-y-3.5">
-            <div class="border border-[rgba(248,244,236,0.18)] bg-[#0C121D]/70 p-4 space-y-1.5">
-              <div class="font-mono text-[10px] tracking-[0.2em] uppercase text-[#E8CFA2]">01 · INDUSTRIAL SPECIFICATION ALIGNMENT</div>
-              <p class="text-xs text-[#F8F4EC]/80">Aligns boiler, thermal &amp; process parameters (rated evaporation t/h, design pressure MPa, thermal efficiency %, emissions) across bilingual engineering specs.</p>
+          <div class="border border-[rgba(195,228,220,0.25)] bg-[#0C121D]/75 p-4 space-y-3">
+            <div class="font-mono text-[10px] tracking-[0.2em] uppercase text-[#C3E4DC]">
+              PARKING-MOBILE CARRIER (PMC) &amp; MY EXTENSION
             </div>
-            <div class="border border-[rgba(248,244,236,0.18)] bg-[#0C121D]/70 p-4 space-y-1.5">
-              <div class="font-mono text-[10px] tracking-[0.2em] uppercase text-[#C3E4DC]">02 · ASME &amp; EU CE COMPLIANCE AGENT</div>
-              <p class="text-xs text-[#F8F4EC]/80">Maps pressure-boundary and safety requirements against ASME Boiler &amp; Pressure Vessel codes and EU CE (PED 2014/68/EU) conformity criteria.</p>
-            </div>
-            <div class="border border-[rgba(248,244,236,0.18)] bg-[#0C121D]/70 p-4 space-y-1.5">
-              <div class="font-mono text-[10px] tracking-[0.2em] uppercase text-[#CFC0EC]">03 · OVERSEAS TENDER PRE-AUDIT</div>
-              <p class="text-xs text-[#F8F4EC]/80">Audits overseas tender packages and RFQs for technical deviations, code gaps, and high-risk commercial clauses.</p>
-            </div>
-          </div>
-        `;
-      } else {
-        document.getElementById('drawer-heading').textContent = '03 · Monograph, S Heuristic & Saint-Clairix';
-        body.innerHTML = `
-          <p class="text-sm font-light leading-relaxed text-[#F8F4EC]/85">
-            Philosophical and cultural monograph investigating human agency, spatial thresholds, and luminous perception—uniting the <strong class="text-[#E8CFA2]">S Heuristic</strong>, <strong class="text-[#C3E4DC]">Saint-Clairix</strong> light studies, portrait archive, and PDF excerpt.
-          </p>
-
-          <div class="border border-[rgba(232,207,162,0.3)] bg-[#0C121D]/80 p-4 space-y-2">
-            <div class="font-mono text-[10px] tracking-[0.2em] uppercase text-[#E8CFA2]">S HEURISTIC · FORMAL SYNTHESIS</div>
-            <div class="font-mono text-sm text-[#F8F4EC] tracking-wide">
-              S = &alpha;&middot;I<sub>n</sub> + &beta;&middot;A<sub>s</sub> + &gamma;&middot;&Psi;<sub>t</sub>
-            </div>
-            <p class="text-xs text-[#F8F4EC]/75 leading-relaxed">
-              Coupling linguistic/informational structure (I<sub>n</sub>), spatial/embodied affordance (A<sub>s</sub>), and temporal-perceptual resonance (&Psi;<sub>t</sub>) weighted by (&alpha;, &beta;, &gamma;).
-            </p>
-          </div>
-
-          <div class="space-y-3 border-t border-[rgba(248,244,236,0.16)] pt-4">
-            <article class="border-b border-[rgba(248,244,236,0.14)] pb-3">
-              <div class="font-mono text-[10px] tracking-[0.18em] uppercase text-[#E8CFA2]">MONOGRAPH &amp; PHILOSOPHICAL ESSAY</div>
-              <h3 class="font-serif text-xl text-[#F8F4EC]">On Resident Carriers, Civic Thresholds &amp; Human Agency</h3>
-              <p class="mt-1 text-xs text-[#F8F4EC]/75">Examining how language, architecture, and computational systems shape shared urban meaning.</p>
-            </article>
-            <article class="pb-2">
-              <div class="font-mono text-[10px] tracking-[0.18em] uppercase text-[#CFC0EC]">SAINT-CLAIRIX · LUMINOUS ATMOSPHERE</div>
-              <h3 class="font-serif text-xl text-[#F8F4EC]">Saint-Clairix Light-Field &amp; Perceptual Poetics</h3>
-              <p class="mt-1 text-xs text-[#F8F4EC]/75">Exploring low-friction atmospheric luminance, caustics, and quiet editorial poise in human-centered spaces.</p>
-            </article>
-          </div>
-
-          <div class="space-y-3 pt-2">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="font-mono text-[10px] tracking-[0.2em] uppercase text-[#E8CFA2]">PORTRAIT ARCHIVE · LANDSCAPE</span>
-              <div class="flex items-center gap-2">
-                <a
-                  href="./Hongjing_Fang_Monograph_Excerpt.pdf"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="border border-[rgba(195,228,220,0.4)] hover:border-[#C3E4DC] px-3 py-1 font-mono text-[10px] tracking-[0.16em] uppercase text-[#C3E4DC] transition"
-                >
-                  OPEN PDF &nearr;
-                </a>
-                <label class="border border-[rgba(248,244,236,0.3)] hover:border-[#E8CFA2] px-3 py-1 font-mono text-[10px] tracking-[0.16em] uppercase text-[#F8F4EC] cursor-pointer transition">
-                  PREVIEW LOCAL
-                  <input type="file" accept="image/*" class="hidden" onchange="previewPortraitFile(event)" />
-                </label>
-              </div>
-            </div>
-            <div class="border border-[rgba(248,244,236,0.2)] bg-[#0C121D]/75 overflow-hidden">
-              <img
-                id="portrait-preview-img"
-                src="./portrait-atmosphere.jpg"
-                onerror="this.onerror=null;this.src='https://placehold.co/800x500/161E2E/E8CFA2?text=PORTRAIT+ATMOSPHERE';"
-                alt="Hongjing Fang — Portrait Atmosphere"
-                class="w-full h-56 object-cover"
-              />
-            </div>
-          </div>
-        `;
-      }
-    }
-
-    function runCarrierMapping() {
-      const input = document.getElementById('carrier-input');
-      const output = document.getElementById('carrier-output');
-      if (!input || !output) return;
-      const text = input.value.trim() || 'Resident-Form Carrier node';
-      const tokens = text.split(/\s+/).filter(Boolean).length;
-
-      output.innerHTML = `
-        <div class="border-l-2 border-[#E8CFA2] pl-3.5 space-y-1">
-          <div class="font-mono text-[10px] tracking-[0.2em] uppercase text-[#E8CFA2]">FORM (驻形) · SPATIAL &amp; LINGUISTIC CARRIER</div>
-          <p class="text-xs text-[#F8F4EC]/85">Encodes "${text}" across ${tokens} structural tokens into a resident carrier topology.</p>
-        </div>
-        <div class="border-l-2 border-[#CFC0EC] pl-3.5 space-y-1">
-          <div class="font-mono text-[10px] tracking-[0.2em] uppercase text-[#CFC0EC]">MEANING (载意) · SEMANTIC COUPLING</div>
-          <p class="text-xs text-[#F8F4EC]/85">Aligns civic intent, spatial affordances, and cross-lingual semantics within a shared conceptual model.</p>
-        </div>
-        <div class="border-l-2 border-[#C3E4DC] pl-3.5 space-y-1">
-          <div class="font-mono text-[10px] tracking-[0.2em] uppercase text-[#C3E4DC]">FUNCTION (履用) · CITY SCIENCE DEPLOYMENT</div>
-          <p class="text-xs text-[#F8F4EC]/85">Supports City Science scenario simulation, embodied spatial prototyping, and urban system design.</p>
-        </div>
-      `;
-    }
-
-    function previewPortraitFile(event) {
-      const file = event.target.files && event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        const img = document.getElementById('portrait-preview-img');
-        if (img && e.target && typeof e.target.result === 'string') {
-          img.src = e.target.result;
-        }
-      };
-      reader.readAsDataURL(file);
-    }
-
-    window.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeLabDrawer();
-    });
-
-    window.addEventListener('load', () => {
-      initThreeStage();
-      syncInspector();
-    });
-  </script>
-</body>
-</html>
+            <p class="text-xs sm:text-sm font-light leading-relaxed text-[#F8F4EC]/85">
+              Prof. Xiaohui Zou’s Parking-Mobile Carrier (PMC) framework—grounded in Synergetic Intelligence / Smart System Studied (SSS), ordinal logic, and triadic AI coordination—overcomes the historical divide
