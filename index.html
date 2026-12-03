@@ -247,7 +247,7 @@
         </h1>
 
         <p id="act-summary" class="max-w-2xl text-sm sm:text-base font-light leading-relaxed text-[#F8F4EC]/85">
-          Extending Prof. Xiaohui Zou’s Parking-Mobile Carrier (PMC) framework into spatial topology, embodied human agency, and meaning-synchronous systems across urban and media contexts.
+          Designing human-centered interfaces across programmable spaces, auditable industrial workflows, and meaning-synchronous systems—starting with Prof. Xiaohui Zou’s Parking-Mobile Carrier (PMC) framework.
         </p>
 
         <!-- Three-Column Index Strip -->
@@ -257,7 +257,7 @@
               01 · PMC &amp; SPATIAL EXTENSION
             </div>
             <div class="mt-1 text-xs text-[#F8F4EC]/80 group-hover:text-[#F8F4EC] transition">
-              Research Note, Topology &amp; Agency
+              Research Questions, Trade-Off Sim &amp; Roadmap
             </div>
           </button>
 
@@ -266,7 +266,7 @@
               02 · EVOKA WORK AGENTS
             </div>
             <div class="mt-1 text-xs text-[#F8F4EC]/80 group-hover:text-[#F8F4EC] transition">
-              Industrial Spec, ASME/CE &amp; Tender Audit
+              Compliance Sandbox, ASME/CE &amp; Tender Audit
             </div>
           </button>
 
@@ -275,7 +275,7 @@
               03 · MONOGRAPH &amp; SAINT-CLAIRIX
             </div>
             <div class="mt-1 text-xs text-[#F8F4EC]/80 group-hover:text-[#F8F4EC] transition">
-              S Law, Berggruen Essay, Portrait &amp; PDF
+              S Heuristic, Scope Boundaries &amp; PDF
             </div>
           </button>
         </div>
@@ -402,7 +402,7 @@
         tab: 'carrier',
         kicker: 'SPATIAL TOPOLOGY · PARKING-MOBILE CARRIER (PMC)',
         headlineHTML: 'Parking-Mobile<br /><span class="italic text-[#C3E4DC]">Carrier (PMC)</span>',
-        summary: 'Extending Prof. Xiaohui Zou’s Parking-Mobile Carrier (PMC) framework into spatial topology, embodied human agency, and meaning-synchronous systems across urban and media contexts.',
+        summary: 'Designing human-centered interfaces across programmable spaces, auditable industrial workflows, and meaning-synchronous systems—starting with Prof. Xiaohui Zou’s Parking-Mobile Carrier (PMC) framework.',
         cta: 'OPEN PMC & SPATIAL LAB',
         colors: {
           cDeep: new THREE.Color('#0E1522'),
@@ -414,10 +414,10 @@
       {
         index: '02 / 03',
         tab: 'evoka',
-        kicker: 'INDUSTRIAL & COMPLIANCE AGENT · EVOKA WORK',
+        kicker: 'AUDITABLE WORKFLOW AGENT · EVOKA WORK',
         headlineHTML: 'Evoka Work<br /><span class="italic text-[#CFC0EC]">Compliance Agent</span>',
-        summary: 'Deterministic industrial and compliance agent workflows for heavy-equipment export—unifying technical spec alignment, ASME and EU CE mapping, and overseas tender pre-audit.',
-        cta: 'INSPECT EVOKA WORK AGENT',
+        summary: 'Translating complex heavy-equipment specifications, ASME and EU CE conformity rules, and cross-border tender requirements into structured, human-verifiable deliverables.',
+        cta: 'INSPECT EVOKA WORK SANDBOX',
         colors: {
           cDeep: new THREE.Color('#0C1620'),
           cChampagne: new THREE.Color('#6F8CA8'),
@@ -428,10 +428,10 @@
       {
         index: '03 / 03',
         tab: 'monograph',
-        kicker: 'BERGGRUEN ESSAY · S = (ΔEmotion · Contextual Depth) / Iteration Count',
-        headlineHTML: 'Meaning-Synchronous<br /><span class="italic text-[#CFC0EC]">Civilization</span>',
-        summary: 'From instrumental rationality to meaning-synchronous civilization—anchored by S = (ΔEmotion · Contextual Depth) / Iteration Count, Saint-Clairix light studies, portrait archive, and monograph PDF.',
-        cta: 'OPEN MONOGRAPH & S LAW',
+        kicker: 'DESIGN HEURISTIC · S = (ΔEmotion · Contextual Depth) / Iteration Count',
+        headlineHTML: 'Meaning-Synchronous<br /><span class="italic text-[#CFC0EC]">Human Agency</span>',
+        summary: 'Examining how embodied emotion, contextual depth, and deliberate friction counterbalance frictionless algorithmic automation—paired with Saint-Clairix light studies and monograph archive.',
+        cta: 'OPEN MONOGRAPH & S HEURISTIC',
         colors: {
           cDeep: new THREE.Color('#111626'),
           cChampagne: new THREE.Color('#7F9AB8'),
@@ -445,7 +445,7 @@
     let activeActIndex = 0;
     let activeSilkModeIndex = 0;
 
-    // Spatial State & Human-Agency Trade-Off Simulator Presets
+    // 01: Spatial State & Human-Agency Trade-Off Simulator Presets
     const CARRIER_SCENARIOS = {
       weekday: {
         label: 'Weekday Work & Night Habitation',
@@ -464,6 +464,42 @@
       },
     };
     let activeScenarioKey = 'weekday';
+
+    // 02: Evoka Work Compliance & Tender Pre-Audit Sandbox Presets
+    const EVOKA_SCENARIOS = {
+      asme: {
+        label: 'Industrial Boiler (ASME Sec. I)',
+        standard: 'ASME BPVC SECTION I · POWER BOILERS',
+        baseGaps: 3,
+        checks: [
+          'Verify Maximum Allowable Working Pressure (MAWP) & safety valve blowdown margins across bilingual datasheets.',
+          'Cross-check SA-516 Gr.70 pressure-boundary plate mill test certificates (MTR) against ASME material tables.',
+          'Flag third-party Authorized Inspector (AI) shop-witness milestones before fabrication freeze.',
+        ],
+      },
+      euce: {
+        label: 'Pressure Vessel (EU CE / PED)',
+        standard: 'EU PED 2014/68/EU · MODULE G / B+F',
+        baseGaps: 4,
+        checks: [
+          'Classify fluid group & PS·V hazard category to confirm Notified Body conformity assessment route.',
+          'Audit EN 13445 weld-joint coefficient assumptions and NDT (RT/UT) coverage ratios.',
+          'Verify Essential Safety Requirements (ESR) checklist & multilingual operating manual deliverables.',
+        ],
+      },
+      tender: {
+        label: 'Cross-Border EPC Tender (RFQ)',
+        standard: 'FIDIC / EPC TECHNICAL & COMMERCIAL PRE-AUDIT',
+        baseGaps: 2,
+        checks: [
+          'Reconcile thermal efficiency guarantee curves (85% vs. 100% MCR) between commercial schedule and technical annex.',
+          'Isolate ambiguous liquidated-damages triggers tied to site commissioning utility readiness.',
+          'Generate human-reviewable deviation matrix for engineering sign-off prior to bid submission.',
+        ],
+      },
+    };
+    let activeEvokaKey = 'asme';
+    let evokaStrictMode = true;
 
     // =========================================================================
     // 2. THREE.JS SILK-CAUSTIC & LIQUID-RIBBON SHADER
@@ -789,18 +825,18 @@
       if (!body) return;
 
       if (tabKey === 'carrier') {
-        document.getElementById('drawer-heading').textContent = '01 · Parking-Mobile Carrier (PMC) & Extension';
+        document.getElementById('drawer-heading').textContent = '01 · Parking-Mobile Carrier (PMC) & City Science Extension';
         body.innerHTML = `
-          <div class="border border-[rgba(195,228,220,0.25)] bg-[#0C121D]/75 p-4 space-y-3">
+          <!-- Research Questions & System Architecture (MIT Media Lab Framing) -->
+          <div class="border border-[rgba(195,228,220,0.28)] bg-[#0C121D]/85 p-4 space-y-3">
             <div class="font-mono text-[10px] tracking-[0.2em] uppercase text-[#C3E4DC]">
-              PARKING-MOBILE CARRIER (PMC) &amp; MY EXTENSION
+              RESEARCH QUESTIONS · SPATIAL TOPOLOGY &amp; HUMAN AGENCY
             </div>
-            <p class="text-xs sm:text-sm font-light leading-relaxed text-[#F8F4EC]/85">
-              Prof. Xiaohui Zou’s Parking-Mobile Carrier (PMC) framework—grounded in Synergetic Intelligence / Smart System Studied (SSS), ordinal logic, and triadic AI coordination—overcomes the historical divide between static buildings and mobile vehicles by defining a third spatial species: a carrier that serves as a habitat when parked and a mobile vessel in transit. Through a three-layer architecture (habitat-type robots, vehicle-type robots, and infrastructure AI), a three-step progression from internal space reconfiguration to proximal interconnection and wide-area fusion, a “shell ownership, service rental” model, and amphibious emergency escape capability, PMC reimagines spatial reuse, micro-low-altitude governance, and energy efficiency.
-            </p>
-            <p class="text-xs sm:text-sm font-light leading-relaxed text-[#F8F4EC]/85">
-              Building upon PMC’s structural and computational foundation, my innovation centers on meaning synchronization, human agency, and cross-domain translation. First, I connect PMC’s spatial redefinition and multi-level mobility with phenomenological questions of agency and meaning synchronization—asking how embodied experience and contextual depth resist frictionless algorithmic dilution so spatial systems remain human-centered rather than purely instrumental. Second, I translate PMC’s macro-system concepts into accessible spatial-topological prototypes, media narratives, and practical workflows across urban environments, intelligent interfaces, and real-world compliance—enabling “living spaces” to carry not only mobility and resilience, but shared human meaning.
-            </p>
+            <ul class="space-y-2 text-xs text-[#F8F4EC]/85 leading-relaxed list-disc pl-4">
+              <li><strong>RQ1 (Habitat–Mobility Coupling):</strong> How can reconfigurable spatial units transition between parked habitation and mobile transit while preserving spatial legibility and energy efficiency?</li>
+              <li><strong>RQ2 (Proximal Orchestration):</strong> How should modular shells decouple structural ownership from on-demand docking and shared service networks without inducing empty-transit congestion?</li>
+              <li><strong>RQ3 (Meaning-Synchronous Interface):</strong> When living spaces become programmable, what human-in-the-loop controls prevent automated optimization from eroding lived familiarity and agency?</li>
+            </ul>
           </div>
 
           <!-- Zero-Hardware Spatial State & Human-Agency Trade-Off Simulator -->
@@ -810,7 +846,7 @@
                 SPATIAL STATE &amp; HUMAN-AGENCY TRADE-OFF SIMULATOR
               </div>
               <span class="font-mono text-[9px] tracking-[0.16em] uppercase text-[#F8F4EC]/55">
-                ZERO-HARDWARE PROTOTYPE
+                STAGE 01 · WEB PROTOTYPE
               </span>
             </div>
 
@@ -846,74 +882,116 @@
 
             <div id="sim-readout" class="space-y-3 border-t border-[rgba(248,244,236,0.14)] pt-3.5"></div>
           </div>
+
+          <!-- Theoretical Foundation & Phased Roadmap -->
+          <div class="border border-[rgba(248,244,236,0.16)] bg-[#0C121D]/70 p-4 space-y-3">
+            <div class="font-mono text-[10px] tracking-[0.2em] uppercase text-[#CFC0EC]">
+              FOUNDATION &amp; MY EXTENSION (SSS / PMC)
+            </div>
+            <p class="text-xs font-light leading-relaxed text-[#F8F4EC]/80">
+              Prof. Xiaohui Zou’s Parking-Mobile Carrier (PMC) framework—grounded in Synergetic Intelligence / Smart System Studied (SSS), ordinal logic, and triadic AI coordination—defines a third spatial species that serves as a habitat when parked and a mobile vessel in transit, supported by habitat-type robots, vehicle-type robots, infrastructure AI, and a “shell ownership, service rental” model.
+            </p>
+            <p class="text-xs font-light leading-relaxed text-[#F8F4EC]/80">
+              My extension focuses on <strong>meaning synchronization and human-centered translation</strong>: (1) Stage 01 (current) models spatial–agency trade-offs in an interactive browser sandbox; (2) Stage 02 pairs lightweight occupancy/proximity sensing with physical scale mockups to measure user override frequency; (3) Stage 03 evaluates multi-unit neighborhood docking scenarios.
+            </p>
+          </div>
         `;
         updateCarrierSimulator();
       } else if (tabKey === 'evoka') {
         document.getElementById('drawer-heading').textContent = '02 · Evoka Work (Industrial & Compliance Agent)';
         body.innerHTML = `
           <p class="text-sm font-light leading-relaxed text-[#F8F4EC]/85">
-            A structured AI workflow and compliance agent system built for heavy-equipment export—translating complex technical specifications, international standards, and cross-border tender requirements into auditable deliverables.
+            An auditable human-in-the-loop compliance workflow built for heavy-equipment export—translating bilingual engineering specs, ASME and EU CE rules, and cross-border RFQs into traceable verification checklists rather than opaque black-box outputs.
           </p>
-          <div class="space-y-3.5">
-            <div class="border border-[rgba(248,244,236,0.18)] bg-[#0C121D]/70 p-4 space-y-1.5">
-              <div class="font-mono text-[10px] tracking-[0.2em] uppercase text-[#C3E4DC]">01 · INDUSTRIAL SPECIFICATION ALIGNMENT</div>
-              <p class="text-xs text-[#F8F4EC]/80">Aligns boiler, thermal, and process parameters (evaporation capacity, design pressure, efficiency ratings, and emissions) across bilingual engineering specs.</p>
+
+          <!-- Interactive Compliance & Tender Pre-Audit Sandbox -->
+          <div class="border border-[rgba(207,192,236,0.28)] bg-[#0C121D]/85 p-4 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[rgba(248,244,236,0.14)] pb-2.5">
+              <div class="font-mono text-[10px] tracking-[0.2em] uppercase text-[#CFC0EC]">
+                COMPLIANCE &amp; TENDER PRE-AUDIT SANDBOX
+              </div>
+              <button
+                type="button"
+                id="evoka-mode-btn"
+                onclick="toggleEvokaMode()"
+                class="border border-[#C3E4DC]/50 px-2.5 py-0.5 font-mono text-[9px] tracking-[0.16em] uppercase text-[#C3E4DC] hover:border-[#C3E4DC] transition"
+              >
+                MODE: STRICT AUDIT
+              </button>
             </div>
-            <div class="border border-[rgba(248,244,236,0.18)] bg-[#0C121D]/70 p-4 space-y-1.5">
-              <div class="font-mono text-[10px] tracking-[0.2em] uppercase text-[#CFC0EC]">02 · ASME &amp; EU CE COMPLIANCE AGENT</div>
-              <p class="text-xs text-[#F8F4EC]/80">Maps pressure-boundary and safety requirements against ASME Boiler &amp; Pressure Vessel codes and EU CE (PED 2014/68/EU) conformity criteria.</p>
+
+            <div class="flex flex-wrap gap-2">
+              <button type="button" id="evoka-preset-asme" onclick="setEvokaScenario('asme')" class="border border-[#CFC0EC] bg-[#CFC0EC]/15 text-[#CFC0EC] px-2.5 py-1 font-mono text-[10px] tracking-[0.12em] uppercase transition">
+                ASME Sec. I Boiler
+              </button>
+              <button type="button" id="evoka-preset-euce" onclick="setEvokaScenario('euce')" class="border border-[rgba(248,244,236,0.22)] text-[#F8F4EC]/75 hover:border-[#CFC0EC] px-2.5 py-1 font-mono text-[10px] tracking-[0.12em] uppercase transition">
+                EU CE / PED Vessel
+              </button>
+              <button type="button" id="evoka-preset-tender" onclick="setEvokaScenario('tender')" class="border border-[rgba(248,244,236,0.22)] text-[#F8F4EC]/75 hover:border-[#CFC0EC] px-2.5 py-1 font-mono text-[10px] tracking-[0.12em] uppercase transition">
+                EPC Tender RFQ
+              </button>
             </div>
-            <div class="border border-[rgba(248,244,236,0.18)] bg-[#0C121D]/70 p-4 space-y-1.5">
-              <div class="font-mono text-[10px] tracking-[0.2em] uppercase text-[#F8F4EC]">03 · OVERSEAS TENDER PRE-AUDIT</div>
-              <p class="text-xs text-[#F8F4EC]/80">Audits overseas tender packages and RFQs for technical deviations, code gaps, and high-risk commercial clauses.</p>
-            </div>
+
+            <label class="block space-y-1.5 font-mono text-[10px] text-[#F8F4EC]/80">
+              <div class="flex justify-between tracking-[0.14em] uppercase">
+                <span>SPEC TOLERANCE SENSITIVITY</span>
+                <span id="evoka-tol-val" class="text-[#C3E4DC]">75%</span>
+              </div>
+              <input id="evoka-tol" type="range" min="20" max="100" step="5" value="75" class="inspector-range" oninput="updateEvokaSandbox()" />
+            </label>
+
+            <div id="evoka-readout" class="space-y-3 border-t border-[rgba(248,244,236,0.14)] pt-3.5"></div>
           </div>
         `;
+        updateEvokaSandbox();
       } else {
-        document.getElementById('drawer-heading').textContent = '03 · Monograph, S Law & Saint-Clairix';
+        document.getElementById('drawer-heading').textContent = '03 · Monograph, S Heuristic & Saint-Clairix';
         body.innerHTML = `
           <p class="text-sm font-light leading-relaxed text-[#F8F4EC]/85">
-            Berggruen essay and monograph framework: <em>First Phenomenological Law of the New Axial Age—From Instrumental Rationality to Meaning-Synchronous Civilization</em>, pairing Saint-Clairix light studies, portrait archive, and monograph excerpt.
+            Connecting spatial interfaces and auditable AI workflows to a shared design thesis: as generative iteration approaches zero cost, human agency depends on preserving embodied tension and contextual depth.
           </p>
 
           <div class="border border-[rgba(195,228,220,0.32)] bg-[#0C121D]/85 p-4 space-y-2.5">
-            <div class="font-mono text-[10px] tracking-[0.2em] uppercase text-[#C3E4DC]">CIVILIZATIONAL SYNCHRONIZATION INDEX · S LAW</div>
+            <div class="font-mono text-[10px] tracking-[0.2em] uppercase text-[#C3E4DC]">DESIGN DIAGNOSTIC HEURISTIC · S INDEX</div>
             <div class="font-mono text-sm sm:text-base text-[#F8F4EC] tracking-wide">
               S = (&Delta;Emotion &middot; Contextual Depth) / Iteration Count
             </div>
-            <p class="text-xs text-[#F8F4EC]/75 leading-relaxed">
-              Numerator: embodied emotion/value resonance (&Delta;Emotion) and historical-cultural depth (Contextual Depth); Denominator: computational/iteration steps (Iteration Count). As Iteration Count &rarr; 0 under high existential resonance, semantic wormhole collapse emerges against frictionless “AI Slop” dilution.
+            <p class="text-xs text-[#F8F4EC]/80 leading-relaxed">
+              <strong>Operational Definition:</strong> Rather than a physical constant, <em>S</em> serves as a qualitative design heuristic comparing lived emotional/situational salience (&Delta;Emotion) and historical-cultural grounding (Contextual Depth) against frictionless algorithmic repetition (Iteration Count).
+            </p>
+            <p class="text-xs text-[#F8F4EC]/70 leading-relaxed">
+              <strong>Methodological Scope &amp; Boundary:</strong> High iteration alone does not guarantee meaning; conversely, low-iteration human craft or decisive spatial intervention preserves high <em>S</em> only when anchored in verifiable real-world context rather than arbitrary noise.
             </p>
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1 font-mono text-[9px] tracking-[0.12em] text-[#F8F4EC]/75">
               <div class="border border-[rgba(248,244,236,0.14)] p-2">
-                <div class="text-[#CFC0EC]">TYPE 0</div>
-                <div>Symbolic Splicing</div>
+                <div class="text-[#CFC0EC]">REGIME 0</div>
+                <div>High-Iteration Dilution</div>
               </div>
               <div class="border border-[rgba(248,244,236,0.14)] p-2">
-                <div class="text-[#C3E4DC]">TYPE I (S &gt; 1)</div>
-                <div>Embodied Local</div>
+                <div class="text-[#C3E4DC]">REGIME I (S &gt; 1)</div>
+                <div>Embodied Grounding</div>
               </div>
               <div class="border border-[rgba(248,244,236,0.14)] p-2">
-                <div class="text-[#CFC0EC]">TYPE II</div>
-                <div>Semantic Wormhole</div>
+                <div class="text-[#CFC0EC]">REGIME II</div>
+                <div>Cross-Context Synthesis</div>
               </div>
               <div class="border border-[rgba(248,244,236,0.14)] p-2">
-                <div class="text-[#C3E4DC]">TYPE III</div>
-                <div>Omega Resonance</div>
+                <div class="text-[#C3E4DC]">REGIME III</div>
+                <div>Agency Equilibrium</div>
               </div>
             </div>
           </div>
 
           <div class="space-y-3 border-t border-[rgba(248,244,236,0.16)] pt-4">
             <article class="border-b border-[rgba(248,244,236,0.14)] pb-3">
-              <div class="font-mono text-[10px] tracking-[0.18em] uppercase text-[#C3E4DC]">BERGGRUEN ESSAY · TWO 600-YEAR AXIAL SHIFTS</div>
-              <h3 class="font-serif text-xl text-[#F8F4EC]">From Instrumental Rationality to Meaning-Synchronous Civilization</h3>
-              <p class="mt-1 text-xs text-[#F8F4EC]/75">Re-anchoring carbon-based agency, physical friction, and existential gravity beyond frictionless algorithmic loops.</p>
+              <div class="font-mono text-[10px] tracking-[0.18em] uppercase text-[#C3E4DC]">MONOGRAPH ESSAY · NEW AXIAL SHIFT</div>
+              <h3 class="font-serif text-xl text-[#F8F4EC]">From Instrumental Rationality to Meaning-Synchronous Systems</h3>
+              <p class="mt-1 text-xs text-[#F8F4EC]/75">Re-anchoring embodied perception, constructive friction, and human override inside intelligent environments.</p>
             </article>
             <article class="pb-2">
               <div class="font-mono text-[10px] tracking-[0.18em] uppercase text-[#CFC0EC]">SAINT-CLAIRIX · LUMINOUS ATMOSPHERE</div>
               <h3 class="font-serif text-xl text-[#F8F4EC]">Saint-Clairix Light-Field &amp; Perceptual Poetics</h3>
-              <p class="mt-1 text-xs text-[#F8F4EC]/75">Exploring low-friction atmospheric luminance, caustics, and quiet editorial poise in human-centered spaces.</p>
+              <p class="mt-1 text-xs text-[#F8F4EC]/75">Visual studies on restrained atmospheric luminance, caustics, and calm spatial legibility.</p>
             </article>
           </div>
 
@@ -949,6 +1027,7 @@
       }
     }
 
+    // 01 Simulator Handlers
     function setCarrierScenario(key) {
       activeScenarioKey = key;
       ['weekday', 'civic', 'emergency'].forEach((k) => {
@@ -1006,6 +1085,66 @@
             ${preset.label} · ${modeTag}
           </div>
           <p class="text-xs text-[#F8F4EC]/85 leading-relaxed">${tradeOffMsg} ${preset.note}</p>
+        </div>
+      `;
+    }
+
+    // 02 Evoka Work Sandbox Handlers
+    function setEvokaScenario(key) {
+      activeEvokaKey = key;
+      ['asme', 'euce', 'tender'].forEach((k) => {
+        const btn = document.getElementById(`evoka-preset-${k}`);
+        if (!btn) return;
+        btn.className = k === key
+          ? 'border border-[#CFC0EC] bg-[#CFC0EC]/15 text-[#CFC0EC] px-2.5 py-1 font-mono text-[10px] tracking-[0.12em] uppercase transition'
+          : 'border border-[rgba(248,244,236,0.22)] text-[#F8F4EC]/75 hover:border-[#CFC0EC] px-2.5 py-1 font-mono text-[10px] tracking-[0.12em] uppercase transition';
+      });
+      updateEvokaSandbox();
+    }
+
+    function toggleEvokaMode() {
+      evokaStrictMode = !evokaStrictMode;
+      const btn = document.getElementById('evoka-mode-btn');
+      if (btn) {
+        btn.textContent = evokaStrictMode ? 'MODE: STRICT AUDIT' : 'MODE: RAPID SCREEN';
+      }
+      updateEvokaSandbox();
+    }
+
+    function updateEvokaSandbox() {
+      const tolEl = document.getElementById('evoka-tol');
+      const outEl = document.getElementById('evoka-readout');
+      if (!tolEl || !outEl) return;
+
+      const tol = parseInt(tolEl.value, 10);
+      document.getElementById('evoka-tol-val').textContent = `${tol}%`;
+
+      const preset = EVOKA_SCENARIOS[activeEvokaKey] || EVOKA_SCENARIOS.asme;
+      const flagged = preset.baseGaps + (evokaStrictMode ? 2 : 0) + (tol >= 75 ? 1 : 0);
+      const signOffStatus = evokaStrictMode ? 'HUMAN ENGINEER SIGN-OFF REQUIRED' : 'PRELIMINARY SCREENING PASS';
+
+      outEl.innerHTML = `
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 font-mono text-[10px]">
+          <div class="border border-[rgba(248,244,236,0.14)] p-2.5">
+            <div class="text-[#F8F4EC]/55 uppercase">CODE BASELINE</div>
+            <div class="mt-1 text-[#CFC0EC] font-medium">${preset.standard}</div>
+          </div>
+          <div class="border border-[rgba(248,244,236,0.14)] p-2.5">
+            <div class="text-[#F8F4EC]/55 uppercase">FLAGGED CLAUSES</div>
+            <div class="mt-1 text-[#F8F4EC] font-medium">${flagged} ITEMS</div>
+          </div>
+          <div class="border border-[rgba(248,244,236,0.14)] p-2.5">
+            <div class="text-[#F8F4EC]/55 uppercase">GATEKEEPER</div>
+            <div class="mt-1 text-[#C3E4DC] font-medium">${signOffStatus}</div>
+          </div>
+        </div>
+        <div class="border-l-2 border-[#CFC0EC] pl-3 space-y-1.5">
+          <div class="font-mono text-[10px] tracking-[0.16em] uppercase text-[#C3E4DC]">
+            AUDITABLE CHECKLIST · ${preset.label}
+          </div>
+          <ul class="space-y-1 text-xs text-[#F8F4EC]/85 list-disc pl-4 leading-relaxed">
+            ${preset.checks.map((c) => `<li>${c}</li>`).join('')}
+          </ul>
         </div>
       `;
     }
