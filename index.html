@@ -445,6 +445,26 @@
     let activeActIndex = 0;
     let activeSilkModeIndex = 0;
 
+    // Spatial State & Human-Agency Trade-Off Simulator Presets
+    const CARRIER_SCENARIOS = {
+      weekday: {
+        label: 'Weekday Work & Night Habitation',
+        baseState: 'DWELL / HABITAT RECONFIGURATION',
+        note: 'High daytime task shifting vs. nighttime spatial continuity: automated partition moves save floor footprint, but frequent layout shifts can erode settled domestic cues.',
+      },
+      civic: {
+        label: 'Shared Civic / Campus Hub',
+        baseState: 'MOBILE COUPLING & PROXIMAL DOCKING',
+        note: 'Shared carrier docking boosts peak-hour capacity across neighboring blocks, while requiring clear human handoff boundaries so public thresholds stay legible.',
+      },
+      emergency: {
+        label: 'Emergency / Low-Power Shift',
+        baseState: 'RESILIENCE & LOW-POWER BUFFER',
+        note: 'During grid strain or rapid relocation, conserving energy and preserving orientation matters more than micro-optimizing routine schedule metrics.',
+      },
+    };
+    let activeScenarioKey = 'weekday';
+
     // =========================================================================
     // 2. THREE.JS SILK-CAUSTIC & LIQUID-RIBBON SHADER
     // =========================================================================
@@ -783,15 +803,51 @@
             </p>
           </div>
 
-          <div class="space-y-2.5">
-            <label for="carrier-input" class="block font-mono text-[10px] tracking-[0.2em] uppercase text-[#C3E4DC]">
-              Interactive Topology Mapper · Spatial &amp; Carrier Scenario
-            </label>
-            <textarea id="carrier-input" rows="3" oninput="runCarrierMapping()" class="w-full border border-[rgba(248,244,236,0.24)] bg-[#0C121D]/85 p-3 text-sm text-[#F8F4EC] focus:border-[#C3E4DC] focus:outline-none">Shared low-carbon thermal micro-hub coupled with walkable civic street topology.</textarea>
+          <!-- Zero-Hardware Spatial State & Human-Agency Trade-Off Simulator -->
+          <div class="border border-[rgba(248,244,236,0.22)] bg-[#0C121D]/85 p-4 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[rgba(248,244,236,0.14)] pb-2.5">
+              <div class="font-mono text-[10px] tracking-[0.2em] uppercase text-[#C3E4DC]">
+                SPATIAL STATE &amp; HUMAN-AGENCY TRADE-OFF SIMULATOR
+              </div>
+              <span class="font-mono text-[9px] tracking-[0.16em] uppercase text-[#F8F4EC]/55">
+                ZERO-HARDWARE PROTOTYPE
+              </span>
+            </div>
+
+            <div class="flex flex-wrap gap-2">
+              <button type="button" id="sim-preset-weekday" onclick="setCarrierScenario('weekday')" class="border border-[#C3E4DC] bg-[#C3E4DC]/15 text-[#C3E4DC] px-2.5 py-1 font-mono text-[10px] tracking-[0.12em] uppercase transition">
+                Weekday Work / Night
+              </button>
+              <button type="button" id="sim-preset-civic" onclick="setCarrierScenario('civic')" class="border border-[rgba(248,244,236,0.22)] text-[#F8F4EC]/75 hover:border-[#C3E4DC] px-2.5 py-1 font-mono text-[10px] tracking-[0.12em] uppercase transition">
+                Shared Civic Hub
+              </button>
+              <button type="button" id="sim-preset-emergency" onclick="setCarrierScenario('emergency')" class="border border-[rgba(248,244,236,0.22)] text-[#F8F4EC]/75 hover:border-[#C3E4DC] px-2.5 py-1 font-mono text-[10px] tracking-[0.12em] uppercase transition">
+                Emergency / Low-Power
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 font-mono text-[10px] text-[#F8F4EC]/80">
+              <label class="block space-y-1.5">
+                <div class="flex justify-between tracking-[0.14em] uppercase">
+                  <span>EFFICIENCY &amp; MOBILITY</span>
+                  <span id="sim-eff-val" class="text-[#C3E4DC]">65%</span>
+                </div>
+                <input id="sim-eff" type="range" min="10" max="95" step="5" value="65" class="inspector-range" oninput="updateCarrierSimulator()" />
+              </label>
+
+              <label class="block space-y-1.5">
+                <div class="flex justify-between tracking-[0.14em] uppercase">
+                  <span>FAMILIARITY &amp; CONTEXT</span>
+                  <span id="sim-ctx-val" class="text-[#CFC0EC]">70%</span>
+                </div>
+                <input id="sim-ctx" type="range" min="10" max="95" step="5" value="70" class="inspector-range" oninput="updateCarrierSimulator()" />
+              </label>
+            </div>
+
+            <div id="sim-readout" class="space-y-3 border-t border-[rgba(248,244,236,0.14)] pt-3.5"></div>
           </div>
-          <div id="carrier-output" class="space-y-3 border-t border-[rgba(248,244,236,0.16)] pt-4"></div>
         `;
-        runCarrierMapping();
+        updateCarrierSimulator();
       } else if (tabKey === 'evoka') {
         document.getElementById('drawer-heading').textContent = '02 · Evoka Work (Industrial & Compliance Agent)';
         body.innerHTML = `
@@ -893,25 +949,63 @@
       }
     }
 
-    function runCarrierMapping() {
-      const input = document.getElementById('carrier-input');
-      const output = document.getElementById('carrier-output');
-      if (!input || !output) return;
-      const text = input.value.trim() || 'Parking-Mobile Carrier node';
-      const tokens = text.split(/\s+/).filter(Boolean).length;
+    function setCarrierScenario(key) {
+      activeScenarioKey = key;
+      ['weekday', 'civic', 'emergency'].forEach((k) => {
+        const btn = document.getElementById(`sim-preset-${k}`);
+        if (!btn) return;
+        btn.className = k === key
+          ? 'border border-[#C3E4DC] bg-[#C3E4DC]/15 text-[#C3E4DC] px-2.5 py-1 font-mono text-[10px] tracking-[0.12em] uppercase transition'
+          : 'border border-[rgba(248,244,236,0.22)] text-[#F8F4EC]/75 hover:border-[#C3E4DC] px-2.5 py-1 font-mono text-[10px] tracking-[0.12em] uppercase transition';
+      });
+      updateCarrierSimulator();
+    }
 
-      output.innerHTML = `
-        <div class="border-l-2 border-[#C3E4DC] pl-3.5 space-y-1">
-          <div class="font-mono text-[10px] tracking-[0.2em] uppercase text-[#C3E4DC]">LAYER 01 · HABITAT &amp; INTERNAL TOPOLOGY</div>
-          <p class="text-xs text-[#F8F4EC]/85">Encodes "${text}" across ${tokens} structural tokens into a reconfigurable habitat-carrier topology.</p>
+    function updateCarrierSimulator() {
+      const effEl = document.getElementById('sim-eff');
+      const ctxEl = document.getElementById('sim-ctx');
+      const outEl = document.getElementById('sim-readout');
+      if (!effEl || !ctxEl || !outEl) return;
+
+      const eff = parseInt(effEl.value, 10);
+      const ctx = parseInt(ctxEl.value, 10);
+      document.getElementById('sim-eff-val').textContent = `${eff}%`;
+      document.getElementById('sim-ctx-val').textContent = `${ctx}%`;
+
+      const preset = CARRIER_SCENARIOS[activeScenarioKey] || CARRIER_SCENARIOS.weekday;
+      const reuseGain = Math.min(48, Math.round(eff * 0.42 + (100 - ctx) * 0.12));
+      const disruption = Math.max(8, Math.min(92, Math.round(eff * 0.68 - ctx * 0.34 + 26)));
+
+      let modeTag = 'BALANCED HABITAT-CARRIER EQUILIBRIUM';
+      let tradeOffMsg = 'Keeps spatial reconfigurations bounded while preserving recognizable habitat cues and human override.';
+      if (eff >= 75 && ctx < 45) {
+        modeTag = 'HIGH-AUTOMATION / HIGH-FRICTION SHIFT';
+        tradeOffMsg = 'Maximizes schedule and spatial throughput, but frequent automated shifts risk turning lived space into a restless machine.';
+      } else if (ctx >= 75 && eff < 45) {
+        modeTag = 'CONTEXT-ANCHORED / LOW-TURNOVER DWELL';
+        tradeOffMsg = 'Protects emotional continuity and environmental calm, at the cost of lower shared-space or mobility utilization.';
+      }
+
+      outEl.innerHTML = `
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 font-mono text-[10px]">
+          <div class="border border-[rgba(248,244,236,0.14)] p-2.5">
+            <div class="text-[#F8F4EC]/55 uppercase">ACTIVE STATE</div>
+            <div class="mt-1 text-[#C3E4DC] font-medium">${preset.baseState}</div>
+          </div>
+          <div class="border border-[rgba(248,244,236,0.14)] p-2.5">
+            <div class="text-[#F8F4EC]/55 uppercase">EST. REUSE GAIN</div>
+            <div class="mt-1 text-[#F8F4EC] font-medium">+${reuseGain}%</div>
+          </div>
+          <div class="border border-[rgba(248,244,236,0.14)] p-2.5">
+            <div class="text-[#F8F4EC]/55 uppercase">DISRUPTION INDEX</div>
+            <div class="mt-1 text-[#CFC0EC] font-medium">${disruption} / 100</div>
+          </div>
         </div>
-        <div class="border-l-2 border-[#CFC0EC] pl-3.5 space-y-1">
-          <div class="font-mono text-[10px] tracking-[0.2em] uppercase text-[#CFC0EC]">LAYER 02 · PROXIMAL MOBILITY &amp; MEANING</div>
-          <p class="text-xs text-[#F8F4EC]/85">Connects local spatial affordances, multi-modal movement, and human agency without collapsing into pure automation.</p>
-        </div>
-        <div class="border-l-2 border-[#8BAAD0] pl-3.5 space-y-1">
-          <div class="font-mono text-[10px] tracking-[0.2em] uppercase text-[#8BAAD0]">LAYER 03 · WIDE-AREA &amp; MEDIA TRANSLATION</div>
-          <p class="text-xs text-[#F8F4EC]/85">Supports cross-domain urban prototyping, media communication, and meaning-synchronous system design.</p>
+        <div class="border-l-2 border-[#C3E4DC] pl-3 space-y-1">
+          <div class="font-mono text-[10px] tracking-[0.16em] uppercase text-[#CFC0EC]">
+            ${preset.label} · ${modeTag}
+          </div>
+          <p class="text-xs text-[#F8F4EC]/85 leading-relaxed">${tradeOffMsg} ${preset.note}</p>
         </div>
       `;
     }
