@@ -1039,20 +1039,14 @@
           <div class="space-y-3 pt-2">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <span class="font-mono text-[10px] tracking-[0.2em] uppercase text-[#C3E4DC]">PORTRAIT ARCHIVE · LANDSCAPE</span>
-              <div class="flex items-center gap-2">
-                <a
-                  href="./Hongjing_Fang_Monograph_Excerpt.pdf"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="border border-[rgba(195,228,220,0.4)] hover:border-[#C3E4DC] px-3 py-1 font-mono text-[10px] tracking-[0.16em] uppercase text-[#C3E4DC] transition"
-                >
-                  OPEN PDF &nearr;
-                </a>
-                <label class="border border-[rgba(248,244,236,0.3)] hover:border-[#C3E4DC] px-3 py-1 font-mono text-[10px] tracking-[0.16em] uppercase text-[#F8F4EC] cursor-pointer transition">
-                  PREVIEW LOCAL
-                  <input type="file" accept="image/*" class="hidden" onchange="previewPortraitFile(event)" />
-                </label>
-              </div>
+              <a
+                href="./Hongjing_Fang_Monograph_Excerpt.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="border border-[rgba(195,228,220,0.4)] hover:border-[#C3E4DC] px-3 py-1 font-mono text-[10px] tracking-[0.16em] uppercase text-[#C3E4DC] transition"
+              >
+                OPEN PDF &nearr;
+              </a>
             </div>
             <div class="border border-[rgba(248,244,236,0.2)] bg-[#0C121D]/75 overflow-hidden">
               <img
@@ -1248,19 +1242,6 @@
           <p class="text-xs text-[#F8F4EC]/85 leading-relaxed">${preset.insight}</p>
         </div>
       `;
-    }
-
-    function previewPortraitFile(event) {
-      const file = event.target.files && event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        const img = document.getElementById('portrait-preview-img');
-        if (img && e.target && typeof e.target.result === 'string') {
-          img.src = e.target.result;
-        }
-      };
-      reader.readAsDataURL(file);
     }
 
     window.addEventListener('keydown', (e) => {
